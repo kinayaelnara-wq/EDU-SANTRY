@@ -1,0 +1,4693 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --green: #1e7c52;
+    --green-dark: #145a3b;
+    --green-light: #e4f2ea;
+    --green-pale: #eef6f1;
+    --cream: #faf8ed;
+    --orange: #ed9652;
+    --yellow: #f3cb65;
+    --text: #22352c;
+    --muted: #6c7d74;
+    --white: #ffffff;
+    --danger: #c94e4e;
+    --border: #e3ece7;
+    --shadow: 0 10px 28px rgba(20, 62, 43, 0.07);
+
+    /* Ganti background laptop, HP, dan ilustrasi santri di sini */
+    --auth-bg-desktop: url("../assets/bg-edusantri-desktop.png");
+    --auth-bg-mobile: url("../assets/bg-edusantri-mobile.png");
+    --auth-illustration-santri: url("../assets/image_b485f9.jpg");
+
+    /* Foto/ilustrasi beranda santri (opsional: ganti ke file aset di ../assets/) */
+    --dashboard-hero-photo: url("../assets/image_b485f9.jpg");
+    --module-photo-1: none;
+    --module-photo-2: none;
+    --module-photo-3: none;
+
+    /* Motif geometris Islami halus (SVG inline, tanpa file tambahan) */
+    --islamic-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M44 6 L55 24 L77 24 L66 44 L77 64 L55 64 L44 82 L33 64 L11 64 L22 44 L11 24 L33 24 Z'/%3E%3Ccircle cx='44' cy='44' r='12'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Siluet masjid + kubah + bulan sabit untuk banner beranda */
+    --home-mosque-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 220' preserveAspectRatio='none'%3E%3Cg fill='%23042c1c' fill-opacity='0.62'%3E%3Cpath d='M0 220V172h42v-48l8-16 8 16v48h34v-28l12-12 12 12v28h56v-36c0-20 12-34 26-44l5-14 5 14c14 10 26 24 26 44v36h185v-46c0-24 14-42 32-54l6-16 6 16c18 12 32 30 32 54v46h54v-68l9-18 9 18v68h62v-54c0-38 24-68 52-88 10-7 17-16 22-28 5 12 12 21 22 28 28 20 52 50 52 88v54h56v-68l9-18 9 18v68H960v48H0z'/%3E%3C/g%3E%3Cg fill='%23f6d37a' fill-opacity='0.48'%3E%3Ccircle cx='781' cy='175' r='4'/%3E%3Ccircle cx='768' cy='178' r='3'/%3E%3Ccircle cx='794' cy='178' r='3'/%3E%3Crect x='776' y='184' width='10' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff1b8' fill-opacity='0.94'%3E%3Cpath d='M858 34a28 28 0 1 0 24 43 23 23 0 1 1-24-43z'/%3E%3Ccircle cx='742' cy='52' r='2.2'/%3E%3Ccircle cx='664' cy='40' r='1.7'/%3E%3Ccircle cx='590' cy='66' r='1.9'/%3E%3Ccircle cx='912' cy='86' r='2'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Ilustrasi foto/thumbnail bawaan (tanpa file tambahan) */
+    --home-photo-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6c85f' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='140' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='185' cy='40' r='20' fill='%23ffe99e' fill-opacity='0.85'/%3E%3Cpath d='M0 140V92h26V78l10-9 10 9v14h42V76c0-18 14-31 28-40l5-12 5 12c14 9 28 22 28 40v16h81v48H0z' fill='%230b3624' fill-opacity='0.65'/%3E%3C/svg%3E");
+    --card-fiqih-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Crect width='320' height='120' fill='%23dff3e8'/%3E%3Ccircle cx='258' cy='60' r='44' fill='%2327a96c' fill-opacity='0.22'/%3E%3Cpath d='M58 24c15 19 24 32 24 45a24 24 0 0 1-48 0c0-13 9-26 24-45z' fill='%231e7c52'/%3E%3C/svg%3E");
+    --card-nahwu-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Crect width='320' height='120' fill='%23e5eefc'/%3E%3Ccircle cx='258' cy='60' r='44' fill='%234b8fe2' fill-opacity='0.22'/%3E%3Crect x='34' y='26' width='56' height='68' rx='10' fill='%233766c9'/%3E%3Crect x='45' y='40' width='32' height='6' rx='3' fill='%23ffffff'/%3E%3C/svg%3E");
+    --card-arab-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120'%3E%3Crect width='320' height='120' fill='%23efe8fc'/%3E%3Ccircle cx='258' cy='60' r='44' fill='%239b67df' fill-opacity='0.22'/%3E%3Ccircle cx='49' cy='60' r='18' fill='%239b67df'/%3E%3Ccircle cx='73' cy='60' r='18' fill='%237444c2' fill-opacity='0.85'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #f7f9f4;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgba(30, 124, 82, .35);
+    outline-offset: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN (ALA REFERENSI EDUSANTRI + GAMBAR DI BAWAH TEKS) */
+
+.auth-screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: clamp(18px, 2.6vw, 28px) clamp(16px, 3.2vw, 40px) 64px;
+    background-image:
+        radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.2), transparent 38%),
+        linear-gradient(180deg, rgba(67, 201, 194, 0.9) 0%, rgba(36, 179, 178, 0.84) 65%, rgba(26, 161, 164, 0.92) 100%),
+        var(--auth-bg-desktop);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.auth-screen::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    background: linear-gradient(90deg, #0d7a55 0%, #168f63 55%, #0f6d4c 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.auth-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.35);
+    pointer-events: none;
+}
+
+.auth-brand,
+.auth-layout,
+.auth-bottom {
+    position: relative;
+    z-index: 3;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 2px 8px rgba(9, 71, 74, 0.25);
+}
+
+.hero-image {
+    display: none;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--green);
+    color: white;
+    font-size: 25px;
+}
+
+.auth-layout {
+    width: 100%;
+    max-width: 1200px;
+    min-height: calc(100vh - 136px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 4vw, 52px);
+    align-items: center;
+}
+
+.auth-introduction {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    padding: 6px 0;
+    min-width: 0;
+}
+
+.auth-introduction .eyebrow {
+    display: inline-block;
+    background: #f3a43b;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: none;
+    box-shadow: 0 6px 16px rgba(15, 118, 82, 0.16);
+}
+
+.auth-introduction h1 {
+    font-size: clamp(32px, 4.1vw, 52px);
+    line-height: 1.08;
+    margin: 14px 0 12px;
+    color: #ffffff;
+    font-weight: 900;
+    text-shadow: 0 3px 14px rgba(10, 74, 76, 0.25);
+}
+
+.auth-introduction > p {
+    color: rgba(255, 255, 255, 0.96);
+    max-width: 480px;
+    line-height: 1.6;
+    font-size: 15.5px;
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgba(10, 74, 76, 0.2);
+}
+
+/* Gambar ilustrasi santri di bawah tulisan */
+.auth-introduction .hero-image,
+.auth-introduction .intro-banner {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 520px;
+    height: 232px;
+    margin-top: 20px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 16px 34px rgba(10, 76, 79, 0.2);
+    background-color: rgba(255, 255, 255, 0.14);
+    background-image: var(--auth-illustration-santri);
+    background-size: cover;
+    background-position: 50% 62%;
+    background-repeat: no-repeat;
+}
+
+.auth-introduction .hero-image::after,
+.auth-introduction .intro-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 13% 11%, rgba(36, 179, 178, 0.95) 0%, rgba(36, 179, 178, 0) 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(13, 107, 98, 0.18) 100%);
+    pointer-events: none;
+}
+
+.auth-introduction .hero-image img,
+.auth-introduction .intro-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+    transform: scale(1.07);
+    transform-origin: center 65%;
+    display: block;
+}
+
+.eyebrow, .welcome-label {
+    color: var(--orange);
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.hero-caption {
+    display: none;
+}
+
+.auth-card {
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 28px;
+    padding: 34px 32px;
+    box-shadow: 0 24px 60px rgba(12, 79, 82, .24);
+    max-width: 440px;
+    width: 100%;
+    justify-self: end;
+    position: relative;
+    z-index: 3;
+}
+
+.auth-card .muted,
+.auth-card label {
+    color: #364b40;
+}
+
+.auth-card input::placeholder {
+    color: #6b7c73;
+    opacity: 1;
+}
+
+.auth-emblem {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 17px;
+    font-size: 31px;
+    margin-bottom: 18px;
+}
+
+.auth-card-brand {
+    display: block;
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.auth-card h2 {
+    font-size: 30px;
+    color: #132a24;
+    font-weight: 900;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 22px;
+}
+
+.role-selection {
+    display: grid;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.role-option {
+    position: relative;
+    text-align: left;
+    padding: 16px 42px 16px 16px;
+    border: 1.5px solid #e6ece9;
+    border-radius: 18px;
+    background: #fff;
+    transition: .2s;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+}
+
+.role-option::after {
+    content: "›";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: #7d8d86;
+    font-weight: 700;
+}
+
+.role-option:hover {
+    border-color: var(--green);
+    background: var(--green-pale);
+    transform: translateY(-2px);
+}
+
+.role-icon {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--green-light);
+    font-size: 21px;
+}
+
+.role-option strong {
+    font-size: 16px;
+    color: var(--text);
+}
+
+.role-option small {
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    margin: 15px 0 7px;
+    color: var(--text);
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    background: #fbfcf9;
+    color: var(--text);
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.primary-button, .secondary-button {
+    border-radius: 12px;
+    padding: 13px 18px;
+    font-weight: 900;
+    margin-top: 18px;
+    transition: .2s;
+}
+
+.primary-button {
+    color: white;
+    background: var(--green);
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-button {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.secondary-button:hover {
+    background: #d5e9d8;
+}
+
+.full-button {
+    width: 100%;
+}
+
+.auth-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--orange);
+    margin-top: 28px;
+    justify-content: center;
+}
+
+.auth-footer span {
+    height: 1px;
+    width: 70px;
+    background: var(--border);
+}
+
+.auth-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 3;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    background: #f4f8f5;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    width: 265px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 112px;
+    height: 110px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 265 110'%3E%3Cg fill='%23258c5d' fill-opacity='0.12'%3E%3Cpath d='M0 110V78h24V58l6-12 6 12v20h48V64c0-14 10-24 22-31l4-10 4 10c12 7 22 17 22 31v14h46V60l5-10 5 10v18h77v32H0z'/%3E%3C/g%3E%3C/svg%3E") bottom center / cover no-repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 24px;
+    color: var(--green-dark);
+}
+
+.sidebar-brand span {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.sidebar-brand h2 {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.profile-box {
+    background: #e6f4ea;
+    border: 1px solid #d7e9dd;
+    border-radius: 16px;
+    padding: 13px 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.profile-details {
+    min-width: 0;
+}
+
+.profile-details strong, .profile-details small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.profile-details strong {
+    font-size: 14px;
+    color: #162e23;
+}
+
+.profile-details small {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.menu-label {
+    color: #7c8d84;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 0 12px 10px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-item {
+    width: 100%;
+    background: transparent;
+    color: #3f5248;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13.5px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.nav-item:hover {
+    background: var(--green-pale);
+    color: var(--green);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #105538 0%, #1b734b 100%);
+    color: white;
+    box-shadow: 0 6px 15px rgba(16, 85, 56, .2);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-note {
+    padding: 12px 13px;
+    background: #eef7f1;
+    border: 1px solid #dcece2;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0 12px;
+}
+
+.sidebar-note span {
+    font-size: 21px;
+}
+
+.sidebar-note p {
+    font-size: 11.5px;
+    color: #3c5448;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.logout-button {
+    width: 100%;
+    background: #ffe9e6;
+    border: 1px solid #f8d4cf;
+    color: #c44545;
+    border-radius: 13px;
+    padding: 12px;
+    font-weight: 900;
+}
+
+.logout-button:hover {
+    background: #ffd9d4;
+}
+
+.dashboard .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 28px 44px;
+    background: #f5f9f6;
+}
+
+/* BERANDA: TOPBAR HIJAU MUDA LEMBUT (MENYERUPAI GAMBAR) */
+.dashboard .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 80% 100%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(180deg, #d8f1e1 0%, #e8f7ed 68%, #f4fbf6 100%);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-bottom: 1px solid #d9ece0;
+    border-radius: 0 0 22px 22px;
+    margin: 0 -28px 22px;
+    padding: 18px 28px;
+    box-shadow: 0 4px 14px rgba(15, 92, 59, 0.04);
+}
+
+.topbar h2 {
+    color: #163326;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.topbar p {
+    color: #556b60;
+    font-size: 12.5px;
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+.topbar-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #2f483b;
+    font-size: 23px;
+    box-shadow: 0 4px 12px rgba(16, 76, 48, 0.08);
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+/* BERANDA: BANNER HIJAU TUA + LENTERA + MASJID & BULAN SABIT */
+.dashboard .welcome-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 174px;
+    padding: 30px 38px 30px 92px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 12% 38%, rgba(255, 206, 102, 0.28), transparent 22%),
+        radial-gradient(circle at 86% 24%, rgba(163, 240, 198, 0.16), transparent 36%),
+        linear-gradient(96deg, #053823 0%, #0b5d3b 52%, #157c50 100%);
+    box-shadow: 0 14px 30px rgba(8, 61, 38, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dashboard .welcome-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--home-mosque-svg) bottom center / 100% 88% no-repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dashboard .welcome-card::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 0;
+    width: 46px;
+    height: 112px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 112'%3E%3Cline x1='23' y1='0' x2='23' y2='36' stroke='%23dfb24d' stroke-width='2'/%3E%3Ccircle cx='23' cy='38' r='3' fill='%23f6cb65'/%3E%3Cpath d='M16 42h14l4 10-4 30c0 5-3 9-7 11-4-2-7-6-7-11l-4-30 4-10z' fill='%23ffcf6b' fill-opacity='0.34' stroke='%23ecc05a' stroke-width='2'/%3E%3Ccircle cx='23' cy='62' r='6.5' fill='%23fff2bd'/%3E%3C/svg%3E") no-repeat center top / contain;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.dashboard .welcome-card > div:first-child {
+    position: relative;
+    z-index: 2;
+    max-width: 72%;
+}
+
+.dashboard .welcome-card .welcome-symbol,
+.dashboard .welcome-card .welcome-photo {
+    display: none !important;
+}
+
+.welcome-card h1 {
+    font-size: clamp(26px, 3vw, 35px);
+    margin: 2px 0 6px;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.welcome-card p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.welcome-label {
+    color: #f6c85f;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.section-title {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 24px 0 14px;
+    color: #163326;
+}
+
+/* BERANDA: 3 KARTU RINGKASAN (HIJAU, BIRU, UNGU + IKON LINGKARAN & WATERMARK) */
+.dashboard .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard .stat-card {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 18px;
+    padding: 20px 22px;
+    min-height: 116px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(24, 48, 38, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px rgba(24, 48, 38, 0.16);
+}
+
+.dashboard .stat-card:nth-child(1) { background: linear-gradient(135deg, #2fb872 0%, #178c57 100%); }
+.dashboard .stat-card:nth-child(2) { background: linear-gradient(135deg, #4b8fe2 0%, #3766c9 100%); }
+.dashboard .stat-card:nth-child(3) { background: linear-gradient(135deg, #9b73e6 0%, #7d54cf 100%); }
+
+.dashboard .stat-card::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: -4px;
+    width: 84px;
+    height: 84px;
+    opacity: 0.18;
+    pointer-events: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.dashboard .stat-card:nth-child(1)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23ffffff'%3E%3Cpath d='M8 14c8-2 16 0 24 6 8-6 16-8 24-6v34c-8-2-16 0-24 6-8-6-16-8-24-6V14z'/%3E%3C/svg%3E");
+}
+.dashboard .stat-card:nth-child(2)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23ffffff'%3E%3Cpath d='M18 10h28v10c0 9-6 16-14 17v9h10v6H22v-6h10v-9c-8-1-14-8-14-17V10zm-8 4h6v8c0 4 2 7 5 8-6-1-11-6-11-12v-4zm44 0h-6v8c0 4-2 7-5 8 6-1 11-6 11-12v-4z'/%3E%3C/svg%3E");
+}
+.dashboard .stat-card:nth-child(3)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23ffffff'%3E%3Ccircle cx='32' cy='24' r='16'/%3E%3Cpath d='M22 36l-4 20 14-8 14 8-4-20'/%3E%3C/svg%3E");
+}
+
+.dashboard .stat-card .stat-icon {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    font-size: 26px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.dashboard .stat-card > div:not(.stat-icon) {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dashboard .stat-card p,
+.dashboard .stat-card h2,
+.dashboard .stat-card small {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    margin: 0;
+}
+
+.dashboard .stat-card p {
+    font-size: 13.5px;
+    font-weight: 700;
+    opacity: 0.95;
+}
+
+.dashboard .stat-card h2 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+/* BERANDA: 3 KARTU MATERI PEMBELAJARAN (FIQIH, NAHWU, BAHASA ARAB) */
+.dashboard .module-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    align-items: stretch;
+}
+
+.dashboard .module-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+    background: #ffffff !important;
+    border: 1px solid #e6eee9 !important;
+    border-radius: 20px !important;
+    padding: 20px 22px !important;
+    box-shadow: 0 8px 24px rgba(20, 62, 43, 0.06) !important;
+    min-width: 0;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard .module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(20, 62, 43, 0.11);
+}
+
+.dashboard .module-card::before,
+.dashboard .module-card::after,
+.dashboard .module-card .module-banner {
+    display: none !important;
+}
+
+.dashboard .module-card-top {
+    display: contents;
+}
+
+.dashboard .module-card .module-icon {
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 42px !important;
+    display: grid !important;
+    place-items: center !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 16px;
+    margin: 0 !important;
+}
+
+.dashboard .module-card > div:not(.module-icon),
+.dashboard .module-card .module-card-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard .module-card h3 {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    color: #162e23 !important;
+    margin: 0 !important;
+}
+
+.dashboard .module-card p {
+    font-size: 13px !important;
+    color: var(--muted) !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+}
+
+.dashboard .module-card small {
+    display: block;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 11.5px;
+}
+
+.dashboard .module-card button {
+    margin-top: 10px !important;
+    background: linear-gradient(135deg, #1b784d 0%, #145a3b 100%) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 8px 18px !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.dashboard .module-card button:hover {
+    background: var(--green-dark) !important;
+    transform: translateX(2px);
+}
+
+.page-title {
+    color: var(--green-dark);
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.page-description {
+    color: var(--muted);
+    margin: 5px 0 23px;
+    font-size: 14px;
+}
+
+.progress-container {
+    display: grid;
+    gap: 13px;
+}
+
+.progress-item {
+    padding: 18px 20px;
+    background: white;
+    border: 1px solid #dfe6dc;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(37, 75, 51, 0.03);
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 11px;
+    background: #e4ebe1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #145a3b 0%, #27a96c 100%);
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(40, 124, 85, 0.25);
+}
+
+.score-panel {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.score-panel h1 {
+    font-size: 45px;
+    color: var(--green);
+    margin: 12px 0;
+}
+
+.score-panel p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 17px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    font-size: 18px;
+    color: var(--green-dark);
+    margin-bottom: 17px;
+}
+
+.panel p { color: var(--muted); }
+.panel form { max-width: 750px; }
+.panel form button { display: inline-block; }
+
+.chat-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.chat-box {
+    min-height: 300px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fbfcf8;
+}
+
+.chat-msg {
+    max-width: 78%;
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.chat-msg p { margin-top: 4px; }
+
+.chat-msg.ustadz {
+    background: white;
+    border: 1px solid var(--border);
+    align-self: flex-start;
+}
+
+.chat-msg.student {
+    background: var(--green);
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-form {
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.chat-form button {
+    padding: 0 20px;
+    border-radius: 11px;
+    color: white;
+    background: var(--green);
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    margin: 9px 0;
+}
+
+.list-item strong, .list-item small { display: block; }
+.list-item small { color: var(--muted); margin-top: 4px; }
+
+.delete-button {
+    background: #fff0ed;
+    color: var(--danger);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.empty-state {
+    color: var(--muted);
+    background: var(--green-pale);
+    border-radius: 12px;
+    padding: 17px;
+    font-size: 13px;
+}
+
+.data-table-wrap { overflow-x: auto; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 13px;
+}
+
+.data-table th, .data-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.data-table th {
+    color: var(--green-dark);
+    background: var(--green-pale);
+}
+
+/* MODAL DAN KUIS */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(21, 43, 31, .55);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal-card {
+    width: min(720px, 100%);
+    max-height: 90vh;
+    overflow: hidden;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 { font-size: 19px; color: var(--green-dark); }
+
+.modal-header button {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    color: var(--danger);
+    background: #fff0ed;
+}
+
+.modal-body { overflow-y: auto; padding: 23px; }
+
+.book-page {
+    line-height: 1.8;
+    color: #52645a;
+    white-space: pre-line;
+}
+
+.book-page h3 { color: var(--green-dark); margin-bottom: 12px; }
+.book-page p { margin: 10px 0; }
+
+.book-arabic {
+    font-size: 25px;
+    text-align: right;
+    color: var(--green-dark);
+    padding: 17px;
+    background: var(--green-pale);
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.book-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.book-navigation button, .quiz-action {
+    background: var(--green);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.book-navigation button:disabled { opacity: .4; cursor: not-allowed; }
+
+.quiz-question {
+    background: var(--green-pale);
+    border-radius: 14px;
+    padding: 17px;
+    margin: 15px 0;
+    line-height: 1.7;
+    font-weight: 800;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 9px 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.quiz-option:hover { background: var(--green-pale); border-color: var(--green); }
+.quiz-option input { width: auto; accent-color: var(--green); }
+
+.quiz-timer { color: var(--orange); font-weight: 900; text-align: right; }
+
+.quiz-result { text-align: center; padding: 25px 10px; }
+.quiz-result h2 { font-size: 35px; color: var(--green); margin: 15px 0; }
+.quiz-result p { color: var(--muted); line-height: 1.7; }
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .auth-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+        gap: 28px;
+    }
+
+    .auth-introduction .hero-image,
+    .auth-introduction .intro-banner {
+        height: 205px;
+    }
+
+    .sidebar { width: 230px; }
+    .dashboard .main-content { padding: 0 24px 36px; }
+    .dashboard .topbar { margin: 0 -24px 20px; padding: 16px 24px; }
+    .dashboard .module-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 900px) {
+    .auth-screen {
+        padding: 18px 16px 64px;
+        background-image:
+            linear-gradient(180deg, rgba(22, 166, 168, 0.78) 0%, rgba(22, 166, 168, 0.56) 48%, rgba(15, 118, 82, 0.84) 100%),
+            var(--auth-bg-mobile);
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+    }
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 12px auto;
+        min-height: auto;
+    }
+
+    .auth-introduction {
+        text-align: center;
+        padding: 4px 2px;
+    }
+
+    .auth-introduction > p {
+        margin: auto;
+        font-size: 14px;
+        max-width: 420px;
+    }
+
+    .auth-introduction .hero-image,
+    .auth-introduction .intro-banner {
+        max-width: 430px;
+        margin: 16px auto 0;
+        height: 192px;
+        border-radius: 18px;
+    }
+
+    .auth-card {
+        justify-self: center;
+        max-width: 430px;
+        padding: 26px 22px;
+        border-radius: 24px;
+    }
+
+    .dashboard { display: block; }
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 15px;
+    }
+
+    .sidebar::after { display: none; }
+    .sidebar-brand { padding-bottom: 13px; }
+    .profile-box, .menu-label, .sidebar-note { display: none; }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .nav-item {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 11px 14px;
+    }
+
+    .sidebar-bottom { margin-top: 5px; }
+    .logout-button { width: auto; padding: 9px 18px; }
+    .dashboard .main-content { padding: 0 16px 40px; }
+    .dashboard .topbar { margin: 0 -16px 18px; padding: 14px 16px; border-radius: 0 0 18px 18px; }
+}
+
+@media (max-width: 650px) {
+    .dashboard .stats-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 12px;
+        padding-bottom: 6px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .dashboard .stat-card {
+        min-width: 220px;
+        flex-shrink: 0;
+        scroll-snap-align: start;
+    }
+
+    .dashboard .welcome-card { padding: 24px 20px 24px 72px; }
+    .dashboard .welcome-card::after { left: 14px; width: 38px; }
+    .dashboard .welcome-card > div:first-child { max-width: 100%; }
+}
+
+@media (max-width: 550px) {
+    .auth-screen { padding: 16px 12px 62px; }
+    .auth-brand { font-size: 21px; }
+    .auth-introduction h1 { font-size: 30px; margin: 12px 0 8px; }
+    .auth-introduction .hero-image,
+    .auth-introduction .intro-banner {
+        height: 165px;
+        margin-top: 14px;
+        border-radius: 16px;
+    }
+    .auth-card { padding: 22px 18px; border-radius: 22px; }
+    .auth-card h2 { font-size: 26px; }
+
+    .dashboard .module-card { flex-direction: column !important; align-items: flex-start !important; }
+    .topbar h2 { font-size: 17px; }
+    .panel { padding: 16px; }
+    .chat-form { padding: 10px; }
+    .chat-form button { padding: 0 13px; }
+    .list-item { align-items: flex-start; }
+}
+/* === TAMPILAN MATERI PEMBELAJARAN LEBIH MENARIK === */
+.dashboard .module-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+}
+
+.dashboard .module-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #e3ece7 !important;
+    border-top: 5px solid #1e7c52 !important;
+    border-radius: 20px !important;
+    padding: 24px 22px 22px !important;
+    min-height: 215px !important;
+    box-shadow: 0 10px 26px rgba(20, 62, 43, 0.06) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.dashboard .module-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 16px 34px rgba(20, 62, 43, 0.12) !important;
+}
+
+/* Warna aksen berbeda untuk tiap kartu */
+.dashboard .module-card:nth-child(1) {
+    border-top-color: #27a96c !important;
+}
+.dashboard .module-card:nth-child(2) {
+    border-top-color: #4b8fe2 !important;
+}
+.dashboard .module-card:nth-child(3) {
+    border-top-color: #9b67df !important;
+}
+
+/* Pembungkus ikon + teks (flex horizontal) */
+.dashboard .module-card-top {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+}
+
+.dashboard .module-card .module-icon {
+    width: 62px !important;
+    height: 62px !important;
+    border-radius: 16px !important;
+    font-size: 32px !important;
+    display: grid !important;
+    place-items: center !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+.dashboard .module-card:nth-child(1) .module-icon {
+    background: #e8f7ef !important;
+    border: 1px solid #ccecd9 !important;
+}
+.dashboard .module-card:nth-child(2) .module-icon {
+    background: #eaf2fd !important;
+    border: 1px solid #cfe0fa !important;
+}
+.dashboard .module-card:nth-child(3) .module-icon {
+    background: #f3ecfc !important;
+    border: 1px solid #e1d2f7 !important;
+}
+
+/* Teks judul & deskripsi */
+.dashboard .module-card > div:not(.module-icon):not(.module-card-top),
+.dashboard .module-card .module-card-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.dashboard .module-card h3 {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    color: #162e23 !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+}
+
+.dashboard .module-card p {
+    font-size: 13.5px !important;
+    color: #5c6f65 !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+}
+
+/* Tombol pill hijau di bagian bawah */
+.dashboard .module-card button {
+    margin-top: auto !important;
+    align-self: flex-start !important;
+    background: linear-gradient(135deg, #1b784d 0%, #145a3b 100%) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 6px 14px rgba(20, 90, 59, 0.2) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.dashboard .module-card button:hover {
+    transform: translateX(3px) !important;
+    box-shadow: 0 8px 18px rgba(20, 90, 59, 0.28) !important;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 1050px) {
+    .dashboard .module-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* === PERBAIKAN & UPGRADE HALAMAN PROGRES BELAJAR === */
+.progress-container {
+    display: grid !important;
+    gap: 16px !important;
+}
+
+.progress-item {
+    background: #ffffff !important;
+    border: 1px solid #e3ece7 !important;
+    border-left: 5px solid #1e7c52 !important;
+    border-radius: 18px !important;
+    padding: 20px 22px !important;
+    box-shadow: 0 8px 22px rgba(20, 62, 43, 0.05) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.progress-item:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 26px rgba(20, 62, 43, 0.09) !important;
+}
+
+/* Warna aksen kiri sesuai materi */
+.progress-item:nth-child(1) { border-left-color: #27a96c !important; }
+.progress-item:nth-child(2) { border-left-color: #4b8fe2 !important; }
+.progress-item:nth-child(3) { border-left-color: #9b67df !important; }
+
+.progress-heading {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #162e23 !important;
+    margin-bottom: 12px !important;
+}
+
+/* Persentase jadi badge kecil */
+.progress-heading span:last-child {
+    background: #eef6f1 !important;
+    color: #145a3b !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+}
+
+.progress-track {
+    width: 100% !important;
+    height: 12px !important;
+    background: #e6eee9 !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+}
+
+.progress-fill {
+    height: 100% !important;
+    border-radius: 999px !important;
+    transition: width 0.4s ease !important;
+}
+
+.progress-item:nth-child(1) .progress-fill {
+    background: linear-gradient(90deg, #178c57 0%, #2fb872 100%) !important;
+}
+.progress-item:nth-child(2) .progress-fill {
+    background: linear-gradient(90deg, #3766c9 0%, #4b8fe2 100%) !important;
+}
+.progress-item:nth-child(3) .progress-fill {
+    background: linear-gradient(90deg, #7444c2 0%, #9b67df 100%) !important;
+}
+
+/* Kartu Nilai Rata-rata Kuis (kontras tinggi, tidak putih di atas putih) */
+.score-panel {
+    margin-top: 22px !important;
+    padding: 32px 24px !important;
+    border-radius: 22px !important;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(163, 240, 198, 0.2), transparent 40%),
+        linear-gradient(125deg, #0b5a39 0%, #14744a 58%, #1c8b5a 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 14px 30px rgba(12, 90, 57, 0.18) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 6px !important;
+}
+
+.score-panel h2,
+.score-panel h3,
+.score-panel p,
+.score-panel small {
+    color: rgba(255, 255, 255, 0.92) !important;
+    margin: 0 !important;
+}
+
+.score-panel h2,
+.score-panel h3 {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px !important;
+}
+
+.score-panel h1 {
+    font-size: 56px !important;
+    font-weight: 900 !important;
+    line-height: 1.05 !important;
+    color: #ffe394 !important;
+    margin: 6px 0 !important;
+}
+
+.score-panel p {
+    font-size: 13.5px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+/* === DESAIN HEADER TULISAN PROGRES BELAJAR === */
+#progressView .page-title,
+.view.active .page-title {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding-left: 14px !important;
+    border-left: 5px solid #1e7c52 !important;
+    color: #133b2a !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.3px !important;
+    line-height: 1.2 !important;
+}
+
+#progressView .page-title::after,
+.view.active .page-title::after {
+    content: "RINGKASAN" !important;
+    font-size: 10.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+    color: #145a3b !important;
+    background: #e4f2ea !important;
+    border: 1px solid #cbe4d5 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+}
+
+#progressView .page-description,
+.view.active .page-description {
+    margin: 8px 0 22px !important;
+    padding: 10px 14px 10px 19px !important;
+    background: #ffffff !important;
+    border: 1px solid #e3ece7 !important;
+    border-radius: 12px !important;
+    color: #556b60 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+}
+/* === BANNER HEADER PROGRES BELAJAR (TULISAN BESAR + BACKGROUND BAGUS) === */
+#progressView .page-title,
+.view.active .page-title {
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px 28px 10px !important;
+    border: none !important;
+    border-radius: 22px 22px 0 0 !important;
+    background:
+        var(--islamic-pattern),
+        radial-gradient(circle at 92% 18%, rgba(243, 203, 101, 0.28), transparent 36%),
+        linear-gradient(110deg, #0b5a39 0%, #157c50 58%, #1e9662 100%) !important;
+    color: #ffffff !important;
+    font-size: clamp(28px, 3.2vw, 38px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.4px !important;
+    line-height: 1.15 !important;
+    box-shadow: 0 12px 26px rgba(11, 90, 57, 0.16) !important;
+}
+
+#progressView .page-title::after,
+.view.active .page-title::after {
+    content: "RINGKASAN" !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.3px !important;
+    color: #2b2108 !important;
+    background: linear-gradient(135deg, #ffe394 0%, #f3cb65 100%) !important;
+    border: none !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+#progressView .page-description,
+.view.active .page-description {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 22px !important;
+    padding: 0 28px 22px !important;
+    border: none !important;
+    border-radius: 0 0 22px 22px !important;
+    background: linear-gradient(110deg, #0b5a39 0%, #157c50 58%, #1e9662 100%) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    box-shadow: 0 14px 28px rgba(11, 90, 57, 0.16) !important;
+}
+/* === UPGRADE BACKGROUND & KARTU MATERI LEBIH KEREN === */
+.dashboard .main-content {
+    background:
+        radial-gradient(circle at 90% 12%, rgba(243, 203, 101, 0.14), transparent 32%),
+        radial-gradient(circle at 12% 88%, rgba(30, 124, 82, 0.09), transparent 38%),
+        linear-gradient(180deg, #f3f8f5 0%, #f7f9f4 55%, #f2f6f2 100%) !important;
+}
+
+.dashboard .module-grid {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+}
+
+.dashboard .module-card {
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 24px 22px 22px !important;
+    min-height: 248px !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(20, 90, 59, 0.1) !important;
+    border-top: none !important;
+    box-shadow: 0 12px 28px rgba(16, 56, 38, 0.07) !important;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease !important;
+}
+
+/* Latar lembut bergradasi per kartu (tidak putih datar) */
+.dashboard .module-card:nth-child(1) {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(39, 169, 108, 0.14), transparent 48%),
+        linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%) !important;
+}
+.dashboard .module-card:nth-child(2) {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(75, 143, 226, 0.14), transparent 48%),
+        linear-gradient(180deg, #ffffff 0%, #f3f7fe 100%) !important;
+}
+.dashboard .module-card:nth-child(3) {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(155, 103, 223, 0.14), transparent 48%),
+        linear-gradient(180deg, #ffffff 0%, #f8f4fe 100%) !important;
+}
+
+/* Garis aksen atas gradasi */
+.dashboard .module-card::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    height: 6px !important;
+}
+.dashboard .module-card:nth-child(1)::before { background: linear-gradient(90deg, #178c57, #48cf8d) !important; }
+.dashboard .module-card:nth-child(2)::before { background: linear-gradient(90deg, #3766c9, #6aa6f8) !important; }
+.dashboard .module-card:nth-child(3)::before { background: linear-gradient(90deg, #7444c2, #b488f5) !important; }
+
+.dashboard .module-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 20px 38px rgba(16, 56, 38, 0.13) !important;
+    border-color: rgba(30, 124, 82, 0.25) !important;
+}
+
+.dashboard .module-card .module-icon {
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 18px !important;
+    font-size: 34px !important;
+    box-shadow: 0 8px 18px rgba(16, 56, 38, 0.08) !important;
+}
+
+.dashboard .module-card h3 {
+    font-size: 21px !important;
+    font-weight: 900 !important;
+    color: #122b20 !important;
+    letter-spacing: -0.2px !important;
+}
+
+.dashboard .module-card p {
+    font-size: 13.5px !important;
+    color: #54685e !important;
+    line-height: 1.6 !important;
+}
+
+.dashboard .module-card button {
+    margin-top: 8px !important;
+    padding: 10px 20px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2px !important;
+    box-shadow: 0 8px 18px rgba(20, 90, 59, 0.22) !important;
+}
+
+.dashboard .module-card:nth-child(2) button {
+    background: linear-gradient(135deg, #3766c9 0%, #4b8fe2 100%) !important;
+    box-shadow: 0 8px 18px rgba(55, 102, 201, 0.22) !important;
+}
+
+.dashboard .module-card:nth-child(3) button {
+    background: linear-gradient(135deg, #7444c2 0%, #9b67df 100%) !important;
+    box-shadow: 0 8px 18px rgba(116, 68, 194, 0.22) !important;
+}
+
+/* Mengisi ruang kosong di bawah 3 kartu dengan strip tips bernuansa Islami */
+.dashboard .module-grid::after {
+    content: "Tips Belajar: Baca ringkasan kitab pelan-pelan, catat istilah penting, lalu uji pemahamanmu di menu Kuis." !important;
+    grid-column: 1 / -1 !important;
+    margin-top: 6px !important;
+    padding: 18px 22px !important;
+    border-radius: 18px !important;
+    background:
+        linear-gradient(95deg, rgba(20, 90, 59, 0.07) 0%, rgba(243, 203, 101, 0.16) 100%) !important;
+    border: 1px dashed rgba(30, 124, 82, 0.28) !important;
+    color: #1c4734 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+}
+
+@media (max-width: 1050px) {
+    .dashboard .module-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* === UPGRADE BACKGROUND & ORNAMEN HALAMAN DISKUSI === */
+.chat-panel {
+    position: relative !important;
+    border: 1px solid #d7e7dd !important;
+    border-radius: 22px !important;
+    box-shadow: 0 14px 32px rgba(16, 62, 43, 0.08) !important;
+    background: #eef6f1 !important;
+}
+
+.chat-box {
+    position: relative !important;
+    min-height: 360px !important;
+    max-height: 520px !important;
+    padding: 24px 24px 110px !important;
+    gap: 14px !important;
+    background-color: #eef6f1 !important;
+    background-image:
+        var(--home-mosque-svg),
+        var(--islamic-pattern),
+        radial-gradient(circle at 88% 14%, rgba(243, 203, 101, 0.22), transparent 36%),
+        linear-gradient(180deg, #f4faf6 0%, #e7f3ec 65%, #dcece2 100%) !important;
+    background-size: 100% 118px, 88px 88px, cover, cover !important;
+    background-position: bottom center, top left, center, center !important;
+    background-repeat: no-repeat, repeat, no-repeat, no-repeat !important;
+}
+
+/* Supaya pesan tetap jelas di atas siluet masjid */
+.chat-msg {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 76% !important;
+    padding: 14px 17px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 16px rgba(16, 56, 38, 0.08) !important;
+}
+
+.chat-msg.ustadz {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #d5e6dc !important;
+    border-left: 4px solid #1e7c52 !important;
+    color: #162e23 !important;
+}
+
+.chat-msg.ustadz strong::before {
+    content: "🕌 ";
+}
+
+.chat-msg.student {
+    background: linear-gradient(135deg, #145a3b 0%, #1e7c52 100%) !important;
+    color: #ffffff !important;
+    border-bottom-right-radius: 4px !important;
+}
+
+/* Area input bawah lebih menyatu */
+.chat-form {
+    position: relative !important;
+    z-index: 3 !important;
+    background: #ffffff !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+    border-top: 1px solid #dce9e1 !important;
+}
+
+.chat-form input {
+    background: #f5f9f6 !important;
+    border: 1px solid #d7e6dc !important;
+    border-radius: 999px !important;
+    padding: 12px 18px !important;
+}
+
+.chat-form button {
+    border-radius: 999px !important;
+    padding: 0 22px !important;
+    background: linear-gradient(135deg, #145a3b 0%, #1e7c52 100%) !important;
+    box-shadow: 0 6px 14px rgba(20, 90, 59, 0.2) !important;
+}
+/* === SIDEBAR KIRI LEBIH BESAR & JELAS + SILUET MASJID DI AREA MATERI === */
+.sidebar-brand h2 {
+    font-size: 25px !important;
+    letter-spacing: -0.3px !important;
+}
+
+.profile-details strong {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+}
+
+.profile-details small {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.menu-label {
+    font-size: 12px !important;
+    letter-spacing: 1.2px !important;
+    color: #566b60 !important;
+}
+
+.nav-item {
+    font-size: 15.5px !important;
+    font-weight: 800 !important;
+    padding: 13px 16px !important;
+}
+
+.sidebar-note p {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+.logout-button {
+    font-size: 15px !important;
+    padding: 13px 14px !important;
+}
+
+/* Latar belakang + siluet masjid halus di bagian bawah area materi */
+.dashboard .main-content {
+    position: relative !important;
+    background:
+        var(--home-mosque-svg),
+        radial-gradient(circle at 90% 12%, rgba(243, 203, 101, 0.16), transparent 34%),
+        radial-gradient(circle at 12% 88%, rgba(30, 124, 82, 0.12), transparent 40%),
+        linear-gradient(180deg, #eff7f2 0%, #f6f9f3 58%, #e4f0e8 100%) !important;
+    background-size: 100% 130px, cover, cover, cover !important;
+    background-position: bottom center, center, center, center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat !important;
+}
+
+/* Sedikit naikkan z-index kartu & strip tips agar siluet masjid tetap di belakang */
+.dashboard .module-grid > .module-card,
+.dashboard .module-grid::after {
+    position: relative;
+    z-index: 2;
+}
+
+/* Pertegas strip tips di bawah kartu materi */
+.dashboard .module-grid::after {
+    background:
+        linear-gradient(95deg, rgba(20, 90, 59, 0.11) 0%, rgba(243, 203, 101, 0.22) 100%) !important;
+    border: 1px solid rgba(30, 124, 82, 0.22) !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+}
+/* === BACKGROUND TAMPILAN AWAL (LOGIN) BERMOTIF ISLAMI & SILUET MASJID === */
+.auth-screen {
+    background-color: #0e6f58 !important;
+    background-image:
+        var(--home-mosque-svg),
+        var(--islamic-pattern),
+        radial-gradient(circle at 18% 18%, rgba(243, 203, 101, 0.24), transparent 36%),
+        radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.16), transparent 40%),
+        linear-gradient(155deg, #0b5a45 0%, #158268 48%, #1ea085 100%) !important;
+    background-size: 100% 210px, 88px 88px, cover, cover, cover !important;
+    background-position: bottom center, top left, center, center, center !important;
+    background-repeat: no-repeat, repeat, no-repeat, no-repeat, no-repeat !important;
+}
+
+.auth-screen::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 58, 44, 0.14) 0%, rgba(8, 58, 44, 0.42) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Bingkai ilustrasi santri dibuat lebih menyatu dengan nuansa motif */
+.auth-introduction .hero-image,
+.auth-introduction .intro-banner {
+    border-color: rgba(243, 203, 101, 0.65) !important;
+    box-shadow: 0 18px 36px rgba(5, 36, 28, 0.32) !important;
+}
+
+/* Sedikit pertegas kartu login agar menonjol di atas motif */
+.auth-card {
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 26px 64px rgba(5, 38, 29, 0.34) !important;
+}
+
+@media (max-width: 900px) {
+    .auth-screen {
+        background-image:
+            var(--home-mosque-svg),
+            var(--islamic-pattern),
+            radial-gradient(circle at 50% 10%, rgba(243, 203, 101, 0.22), transparent 42%),
+            linear-gradient(180deg, #0b5a45 0%, #158268 58%, #0e6b52 100%) !important;
+        background-size: 100% 150px, 76px 76px, cover, cover !important;
+        background-position: bottom center, top left, center, center !important;
+        background-repeat: no-repeat, repeat, no-repeat, no-repeat !important;
+    }
+}
+/* === PERJELAS ILUSTRASI 3 SANTRI & UPGRADE KARTU SELAMAT DATANG === */
+.auth-introduction .hero-image,
+.auth-introduction .intro-banner {
+    position: relative !important;
+    height: 252px !important;
+    max-width: 530px !important;
+    border-radius: 24px !important;
+    border: 2px solid rgba(255, 241, 184, 0.85) !important;
+    background-color: #dff3ea !important;
+    background-image: none !important;
+    box-shadow: 0 20px 42px rgba(5, 36, 28, 0.34) !important;
+}
+
+.auth-introduction .hero-image::after,
+.auth-introduction .intro-banner::after {
+    content: none !important;
+    display: none !important;
+}
+
+.auth-introduction .hero-image img,
+.auth-introduction .intro-banner img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 24% !important;
+    transform: scale(1.02) !important;
+    filter: contrast(1.06) saturate(1.08) brightness(1.03) !important;
+}
+
+/* Kotak putih Selamat Datang lebih berkarakter */
+.auth-card {
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 0 32px 32px !important;
+    border-radius: 28px !important;
+    border: 1px solid rgba(255, 255, 255, 0.96) !important;
+    background: linear-gradient(180deg, #f3faf6 0%, #ffffff 28%, #ffffff 100%) !important;
+    box-shadow: 0 28px 68px rgba(5, 38, 29, 0.36) !important;
+}
+
+.auth-card::before {
+    content: "" !important;
+    display: block !important;
+    height: 9px !important;
+    margin: 0 -32px 26px !important;
+    background: linear-gradient(90deg, #0b5a39 0%, #1e7c52 55%, #f3cb65 100%) !important;
+}
+
+.auth-card .auth-emblem {
+    background: linear-gradient(135deg, #145a3b 0%, #27a96c 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 20px rgba(20, 90, 59, 0.22) !important;
+}
+
+.auth-card .role-option {
+    background: #f9fcfa !important;
+    border: 1.5px solid #dcebe2 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 12px rgba(16, 56, 38, 0.04) !important;
+}
+
+.auth-card .role-option:hover {
+    background: #e9f6ee !important;
+    border-color: #1e7c52 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 22px rgba(20, 90, 59, 0.12) !important;
+}
+
+.auth-card .role-option .role-icon {
+    background: #ffffff !important;
+    border: 1px solid #d5e7dc !important;
+    box-shadow: 0 4px 10px rgba(20, 90, 59, 0.08) !important;
+}
+
+@media (max-width: 900px) {
+    .auth-introduction .hero-image,
+    .auth-introduction .intro-banner {
+        height: 205px !important;
+    }
+
+    .auth-card {
+        padding: 0 22px 26px !important;
+    }
+
+    .auth-card::before {
+        margin: 0 -22px 22px !important;
+    }
+}
+/* === STIKER IKON SIDEBAR KIRI (BERANDA, MATERI, KUIS, PROGRES, DISKUSI) === */
+.sidebar nav .nav-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+}
+
+.sidebar nav .nav-item::before {
+    content: "" !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 10px !important;
+    display: grid !important;
+    place-items: center !important;
+    flex-shrink: 0 !important;
+    background-color: #eef6f1 !important;
+    border: 1.5px solid #d4e8dc !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 18px 18px !important;
+    box-shadow: 0 3px 8px rgba(16, 62, 43, 0.08) !important;
+    transition: transform 0.18s ease, background-color 0.18s ease !important;
+}
+
+.sidebar nav .nav-item:hover::before {
+    transform: scale(1.06) rotate(-3deg) !important;
+}
+
+/* 1. Beranda - Stiker Masjid / Rumah Ilmu */
+.sidebar nav .nav-item:nth-child(1)::before {
+    background-color: #e6f6ec !important;
+    border-color: #bfe5ce !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23145a3b' d='M12 3 4 10v11h6v-6h4v6h6V10l-8-7z'/%3E%3Ccircle cx='12' cy='2.2' r='1.4' fill='%23f3cb65'/%3E%3C/svg%3E") !important;
+}
+
+/* 2. Materi Pembelajaran - Stiker Kitab / Buku */
+.sidebar nav .nav-item:nth-child(2)::before {
+    background-color: #e8f1fd !important;
+    border-color: #c8def9 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f5fc2' d='M4 5.5c2.5-.8 5.2-.8 8 1.2 2.8-2 5.5-2 8-1.2V19c-2.5-.8-5.2-.8-8 1.2-2.8-2-5.5-2-8-1.2V5.5z'/%3E%3Cpath fill='%23f3cb65' d='M11.3 6.7h1.4v13.5h-1.4z'/%3E%3C/svg%3E") !important;
+}
+
+/* 3. Kuis - Stiker Bintang / Evaluasi */
+.sidebar nav .nav-item:nth-child(3)::before {
+    background-color: #fff6e0 !important;
+    border-color: #f6df9f !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9881e' d='m12 3.5 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9L12 3.5z'/%3E%3C/svg%3E") !important;
+}
+
+/* 4. Progres Belajar - Stiker Grafik / Capaian */
+.sidebar nav .nav-item:nth-child(4)::before {
+    background-color: #f2ebfd !important;
+    border-color: #dac8f7 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='13' width='4' height='7' rx='1.5' fill='%237444c2'/%3E%3Crect x='10' y='9' width='4' height='11' rx='1.5' fill='%239b67df'/%3E%3Crect x='16' y='5' width='4' height='15' rx='1.5' fill='%231e7c52'/%3E%3C/svg%3E") !important;
+}
+
+/* 5. Diskusi - Stiker Balon Chat / Halaqah */
+.sidebar nav .nav-item:nth-child(5)::before {
+    background-color: #e4f7f2 !important;
+    border-color: #bde8dc !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2313795b' d='M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.5L5 20.5V17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3Ccircle cx='9' cy='11' r='1.3' fill='%23fff1b8'/%3E%3Ccircle cx='12' cy='11' r='1.3' fill='%23fff1b8'/%3E%3Ccircle cx='15' cy='11' r='1.3' fill='%23fff1b8'/%3E%3C/svg%3E") !important;
+}
+
+/* Saat menu aktif, stiker tetap kontras */
+.sidebar nav .nav-item.active::before {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    border-color: #f3cb65 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;
+}
+/* === KELOLA MATERI USTAZ/USTAZAH LEBIH SIMPEL & RAPI === */
+.dashboard .panel {
+    position: relative !important;
+    overflow: hidden !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #dce9e1 !important;
+    border-radius: 22px !important;
+    padding: 24px 26px !important;
+    box-shadow: 0 10px 26px rgba(16, 62, 43, 0.06) !important;
+}
+
+.dashboard .panel::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, #145a3b 0%, #27a96c 65%, #f3cb65 100%) !important;
+}
+
+.dashboard .panel h2 {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    color: #133b2a !important;
+    margin-bottom: 14px !important;
+}
+
+.dashboard .panel form {
+    max-width: 680px !important;
+}
+
+.dashboard .panel label {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #244033 !important;
+    margin-top: 14px !important;
+}
+
+.dashboard .panel input,
+.dashboard .panel select,
+.dashboard .panel textarea {
+    background: #f7fbf8 !important;
+    border: 1.5px solid #d5e6dc !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+}
+
+.dashboard .panel input:focus,
+.dashboard .panel select:focus,
+.dashboard .panel textarea:focus {
+    background: #ffffff !important;
+    border-color: #1e7c52 !important;
+    box-shadow: 0 0 0 4px rgba(30, 124, 82, 0.12) !important;
+}
+
+.dashboard .panel .primary-button {
+    border-radius: 999px !important;
+    padding: 11px 22px !important;
+    background: linear-gradient(135deg, #145a3b 0%, #1e7c52 100%) !important;
+    box-shadow: 0 6px 16px rgba(20, 90, 59, 0.2) !important;
+}
+
+.dashboard .panel .empty-state {
+    background: #f1f7f3 !important;
+    border: 1px dashed #c7ddd0 !important;
+    border-radius: 14px !important;
+    color: #556b60 !important;
+    font-weight: 600 !important;
+}
+/* === UPGRADE MODAL BACA MATERI (ALA KITAB / MODUL SANTRI) === */
+.modal-backdrop {
+    backdrop-filter: blur(5px) !important;
+    background: rgba(9, 34, 24, 0.58) !important;
+}
+
+.modal-card {
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 28px 76px rgba(5, 34, 22, 0.36) !important;
+    background: #f7fbf8 !important;
+}
+
+.modal-header {
+    position: relative !important;
+    padding: 20px 24px !important;
+    border-bottom: 3px solid #f3cb65 !important;
+    background:
+        var(--islamic-pattern),
+        linear-gradient(110deg, #0b5a39 0%, #157c50 62%, #1e9662 100%) !important;
+}
+
+.modal-header h2 {
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.2px !important;
+}
+
+.modal-header button {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #b83b3b !important;
+    font-weight: 900 !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14) !important;
+    transition: transform 0.15s ease, background 0.15s ease !important;
+}
+
+.modal-header button:hover {
+    background: #ffe9e6 !important;
+    transform: scale(1.05) !important;
+}
+
+.modal-body {
+    padding: 24px !important;
+    background:
+        radial-gradient(circle at 92% 8%, rgba(243, 203, 101, 0.14), transparent 36%),
+        linear-gradient(180deg, #f5faf7 0%, #eef6f1 100%) !important;
+}
+
+.book-page {
+    background: #fffdf6 !important;
+    border: 1px solid #e2eadf !important;
+    border-left: 5px solid #1e7c52 !important;
+    border-radius: 18px !important;
+    padding: 24px 26px !important;
+    color: #2b3f35 !important;
+    font-size: 15px !important;
+    line-height: 1.85 !important;
+    box-shadow: 0 10px 24px rgba(16, 62, 43, 0.06) !important;
+}
+
+.book-page h3 {
+    color: #124d34 !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px dashed #d6e4da !important;
+}
+
+.book-page p {
+    margin: 10px 0 !important;
+}
+
+.book-arabic {
+    background: linear-gradient(135deg, #e8f5ed 0%, #f7f3e3 100%) !important;
+    border: 1px solid #cde2d4 !important;
+    border-radius: 16px !important;
+    padding: 18px 20px !important;
+    color: #0e4a31 !important;
+    font-size: 27px !important;
+    line-height: 1.7 !important;
+}
+
+.book-navigation {
+    margin-top: 20px !important;
+    padding: 12px 16px !important;
+    background: #ffffff !important;
+    border: 1px solid #dce9e1 !important;
+    border-radius: 18px !important;
+    align-items: center !important;
+    box-shadow: 0 6px 18px rgba(16, 62, 43, 0.05) !important;
+    color: #163326 !important;
+    font-weight: 800 !important;
+    font-size: 13.5px !important;
+}
+
+.book-navigation button {
+    border-radius: 999px !important;
+    padding: 10px 20px !important;
+    background: linear-gradient(135deg, #145a3b 0%, #1e7c52 100%) !important;
+    box-shadow: 0 6px 14px rgba(20, 90, 59, 0.2) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.book-navigation button:hover:not(:disabled) {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 18px rgba(20, 90, 59, 0.28) !important;
+}
+.teacher-info-card,
+.dashboard .panel:has(h2),
+.dashboard .main-content .info-box {
+    margin-top: 18px !important;
+}
+/* =========================================================
+   EDUSANTRI - POLISH PSIKOLOGIS & FISIK (NYAMAN & HIDUP)
+   ========================================================= */
+
+:root {
+    --edu-surface: #ffffff;
+    --edu-surface-soft: #f3f7f1;
+    --edu-ink: #17231d;
+    --edu-muted: #52635a;
+    --edu-primary: #146c43;
+    --edu-accent: #d9a441;
+    --edu-focus: #0ea5e9;
+}
+
+/* Ergonomi fisik: fokus keyboard jelas & tidak bikin silau */
+#dashboard :is(button, a, input, select, textarea):focus-visible,
+#modalBackdrop :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid var(--edu-focus);
+    outline-offset: 2px;
+}
+
+/* Psikologis: kartu terasa responsif saat disentuh, tanpa lompat berlebihan */
+.module-card {
+    border-radius: 22px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(23, 35, 29, 0.1);
+}
+
+/* Opsi kuis: jarak nyaman & feedback taktil saat ditekan */
+.quiz-pill-option {
+    min-height: 52px;
+    font-size: 0.98rem;
+    line-height: 1.35;
+}
+
+.quiz-pill-option:active {
+    transform: scale(0.985);
+}
+
+/* Animasi masuk modal yang halus */
+@keyframes eduModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#modalBackdrop:not(.hidden) .modal-card {
+    animation: eduModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hormati pengguna yang sensitif terhadap gerakan */
+@media (prefers-reduced-motion: reduce) {
+    .module-card,
+    .quiz-pill-option,
+    #modalBackdrop:not(.hidden) .modal-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================================
+   EDUSANTRI - WARNA BERBEDA PER KARTU (FIQIH, NAHWU, ARAB)
+   ========================================================= */
+
+/* 1. FIQIH -> Hijau Zamrud (tenang, fokus, khas kitab) */
+#view-materi .module-card:nth-child(1),
+#view-beranda .module-grid .module-card:nth-child(1),
+#view-kuis .module-card:nth-child(1) {
+    background: linear-gradient(180deg, #f2fbf6 0%, #ffffff 42%) !important;
+    border-top: 5px solid #15803d !important;
+    border-color: #bbf7d0;
+}
+
+#view-materi .module-card:nth-child(1) .module-icon,
+#view-beranda .module-grid .module-card:nth-child(1) .module-icon,
+#view-kuis .module-card:nth-child(1) .module-icon {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+#view-materi .module-card:nth-child(1) button,
+#view-beranda .module-grid .module-card:nth-child(1) button,
+#view-kuis .module-card:nth-child(1) button {
+    background: #15803d !important;
+    color: #ffffff !important;
+}
+
+/* 2. NAHWU -> Biru Safir (jernih, analitis, struktur kaidah) */
+#view-materi .module-card:nth-child(2),
+#view-beranda .module-grid .module-card:nth-child(2),
+#view-kuis .module-card:nth-child(2) {
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%) !important;
+    border-top: 5px solid #2563eb !important;
+    border-color: #bfdbfe;
+}
+
+#view-materi .module-card:nth-child(2) .module-icon,
+#view-beranda .module-grid .module-card:nth-child(2) .module-icon,
+#view-kuis .module-card:nth-child(2) .module-icon {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+}
+
+#view-materi .module-card:nth-child(2) button,
+#view-beranda .module-grid .module-card:nth-child(2) button,
+#view-kuis .module-card:nth-child(2) button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* 3. BAHASA ARAB -> Ungu / Amethyst (hangat, ekspresif, pembeda jelas) */
+#view-materi .module-card:nth-child(3),
+#view-beranda .module-grid .module-card:nth-child(3),
+#view-kuis .module-card:nth-child(3) {
+    background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%) !important;
+    border-top: 5px solid #7e22ce !important;
+    border-color: #e9d5ff;
+}
+
+#view-materi .module-card:nth-child(3) .module-icon,
+#view-beranda .module-grid .module-card:nth-child(3) .module-icon,
+#view-kuis .module-card:nth-child(3) .module-icon {
+    background: #f3e8ff !important;
+    color: #6b21a8 !important;
+}
+
+#view-materi .module-card:nth-child(3) button,
+#view-beranda .module-grid .module-card:nth-child(3) button,
+#view-kuis .module-card:nth-child(3) button {
+    background: #7e22ce !important;
+    color: #ffffff !important;
+}
+/* =========================================================
+   EDUSANTRI - SUPER TERANG & MOTIF LEBIH JELAS
+   ========================================================= */
+
+#view-materi .module-card::before,
+#view-kuis .module-card::before,
+#view-beranda .module-grid .module-card::before {
+    opacity: 0.9 !important;
+}
+
+/* 1. FIQIH -> Hijau Cerah Bercahaya */
+#view-materi .module-card:nth-child(1),
+#view-kuis .module-card:nth-child(1),
+#view-beranda .module-grid .module-card:nth-child(1) {
+    background: linear-gradient(145deg, #6ee7b7 0%, #a7f3d0 45%, #ecfdf5 100%) !important;
+    border: 2px solid #16a34a !important;
+    border-top: 7px solid #15803d !important;
+    box-shadow: 0 12px 26px rgba(22, 163, 74, 0.22) !important;
+}
+
+#view-materi .module-card:nth-child(1)::before,
+#view-kuis .module-card:nth-child(1)::before,
+#view-beranda .module-grid .module-card:nth-child(1)::before {
+    background-image:
+        radial-gradient(rgba(21, 128, 61, 0.34) 1.6px, transparent 1.6px),
+        radial-gradient(rgba(255, 255, 255, 0.92) 1.5px, transparent 1.5px) !important;
+    background-size: 18px 18px, 18px 18px !important;
+    background-position: 0 0, 9px 9px !important;
+}
+
+/* 2. NAHWU -> Biru Cerah Bercahaya */
+#view-materi .module-card:nth-child(2),
+#view-kuis .module-card:nth-child(2),
+#view-beranda .module-grid .module-card:nth-child(2) {
+    background: linear-gradient(145deg, #7dd3fc 0%, #bae6fd 45%, #eff6ff 100%) !important;
+    border: 2px solid #2563eb !important;
+    border-top: 7px solid #1d4ed8 !important;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22) !important;
+}
+
+#view-materi .module-card:nth-child(2)::before,
+#view-kuis .module-card:nth-child(2)::before,
+#view-beranda .module-grid .module-card:nth-child(2)::before {
+    background-image:
+        repeating-linear-gradient(45deg, rgba(29, 78, 216, 0.18) 0, rgba(29, 78, 216, 0.18) 1.5px, transparent 1.5px, transparent 13px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 1.5px, transparent 1.5px, transparent 13px) !important;
+}
+
+/* 3. BAHASA ARAB -> Ungu / Lavender Cerah Bercahaya */
+#view-materi .module-card:nth-child(3),
+#view-kuis .module-card:nth-child(3),
+#view-beranda .module-grid .module-card:nth-child(3) {
+    background: linear-gradient(145deg, #d8b4fe 0%, #e9d5ff 45%, #faf5ff 100%) !important;
+    border: 2px solid #9333ea !important;
+    border-top: 7px solid #7e22ce !important;
+    box-shadow: 0 12px 26px rgba(147, 51, 234, 0.22) !important;
+}
+
+#view-materi .module-card:nth-child(3)::before,
+#view-kuis .module-card:nth-child(3)::before,
+#view-beranda .module-grid .module-card:nth-child(3)::before {
+    background-image:
+        radial-gradient(circle at center, transparent 4px, rgba(126, 34, 206, 0.24) 5.5px, transparent 7px),
+        radial-gradient(rgba(255, 255, 255, 0.75) 1.2px, transparent 1.2px) !important;
+    background-size: 22px 22px, 22px 22px !important;
+    background-position: 0 0, 11px 11px !important;
+}
+
+/* Efek kilau lembut di pojok atas kotak */
+#view-materi .module-card::after,
+#view-kuis .module-card::after,
+#view-beranda .module-grid .module-card::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -40px !important;
+    right: -40px !important;
+    width: 130px !important;
+    height: 130px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, transparent 72%) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+/* Teks tetap besar & tegas agar tidak tenggelam oleh motif */
+#view-materi .module-card h3,
+#view-kuis .module-card h3,
+#view-beranda .module-grid .module-card h3 {
+    font-size: 1.52rem !important;
+    font-weight: 800 !important;
+    color: #0b1324 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+#view-materi .module-card p,
+#view-kuis .module-card p,
+#view-beranda .module-grid .module-card p {
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+}
+/* =========================================================
+   EDUSANTRI - PROGRES BELAJAR (SERASI, CERAH & BERMOTIF)
+   ========================================================= */
+
+#berandaProgress,
+#detailProgress {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+/* Dasar tiap baris progres */
+#berandaProgress > *,
+#detailProgress > * {
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 16px 20px !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#berandaProgress > *:hover,
+#detailProgress > *:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Pastikan teks & bar selalu di atas motif */
+#berandaProgress > * > *,
+#detailProgress > * > * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Lapisan motif titik tipis */
+#berandaProgress > *::before,
+#detailProgress > *::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    opacity: 0.65 !important;
+}
+
+/* 1. FIQIH - THAHARAH -> Hijau Cerah */
+#berandaProgress > *:nth-child(1),
+#detailProgress > *:nth-child(1) {
+    background: linear-gradient(110deg, #a7f3d0 0%, #d1fae5 50%, #f0fdf4 100%) !important;
+    border: 2px solid #22c55e !important;
+    border-left: 7px solid #15803d !important;
+}
+
+#berandaProgress > *:nth-child(1)::before,
+#detailProgress > *:nth-child(1)::before {
+    background-image: radial-gradient(rgba(21, 128, 61, 0.22) 1.4px, transparent 1.4px) !important;
+    background-size: 18px 18px !important;
+}
+
+/* 2. NAHWU -> Biru Cerah */
+#berandaProgress > *:nth-child(2),
+#detailProgress > *:nth-child(2) {
+    background: linear-gradient(110deg, #bae6fd 0%, #dbeafe 50%, #eff6ff 100%) !important;
+    border: 2px solid #3b82f6 !important;
+    border-left: 7px solid #1d4ed8 !important;
+}
+
+#berandaProgress > *:nth-child(2)::before,
+#detailProgress > *:nth-child(2)::before {
+    background-image: repeating-linear-gradient(45deg, rgba(29, 78, 216, 0.1) 0, rgba(29, 78, 216, 0.1) 1.5px, transparent 1.5px, transparent 12px) !important;
+}
+
+/* 3. BAHASA ARAB -> Ungu Cerah */
+#berandaProgress > *:nth-child(3),
+#detailProgress > *:nth-child(3) {
+    background: linear-gradient(110deg, #e9d5ff 0%, #f3e8ff 50%, #faf5ff 100%) !important;
+    border: 2px solid #a855f7 !important;
+    border-left: 7px solid #7e22ce !important;
+}
+
+#berandaProgress > *:nth-child(3)::before,
+#detailProgress > *:nth-child(3)::before {
+    background-image: radial-gradient(circle at center, transparent 3px, rgba(126, 34, 206, 0.16) 4px, transparent 5px) !important;
+    background-size: 20px 20px !important;
+}
+
+/* Rapikan tulisan judul mapel & angka persen */
+#berandaProgress > * strong,
+#berandaProgress > * h3,
+#berandaProgress > * h4,
+#detailProgress > * strong,
+#detailProgress > * h3,
+#detailProgress > * h4 {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+}
+
+/* Track & isi progress bar lebih tebal & membulat */
+#berandaProgress .progress-bar,
+#berandaProgress .progress-track,
+#detailProgress .progress-bar,
+#detailProgress .progress-track {
+    height: 14px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    overflow: hidden !important;
+    margin-top: 8px !important;
+}
+
+#berandaProgress .progress-fill,
+#detailProgress .progress-fill {
+    height: 100% !important;
+    border-radius: 999px !important;
+    transition: width 0.5s ease !important;
+}
+
+#berandaProgress > *:nth-child(1) .progress-fill,
+#detailProgress > *:nth-child(1) .progress-fill {
+    background: linear-gradient(90deg, #16a34a, #22c55e) !important;
+}
+
+#berandaProgress > *:nth-child(2) .progress-fill,
+#detailProgress > *:nth-child(2) .progress-fill {
+    background: linear-gradient(90deg, #1d4ed8, #3b82f6) !important;
+}
+
+#berandaProgress > *:nth-child(3) .progress-fill,
+#detailProgress > *:nth-child(3) .progress-fill {
+    background: linear-gradient(90deg, #7e22ce, #a855f7) !important;
+}
+/* =========================================================
+   EDUSANTRI - FIX TEKS BUBBLE KANAN (DISKUSI)
+   ========================================================= */
+
+/* Bubble pesan pengguna (kanan) -> hijau tua + teks putih jelas */
+#view-diskusi .chat-msg.user,
+#view-diskusi .chat-msg.me,
+#view-diskusi .chat-msg.outgoing,
+#view-diskusi .chat-msg.right,
+#view-diskusi .chat-msg[data-sender="user"] {
+    background: #146c43 !important;
+    color: #ffffff !important;
+    border: 1px solid #0f5132 !important;
+}
+
+/* Pastikan semua elemen di dalam bubble kanan ikut putih */
+#view-diskusi .chat-msg.user *,
+#view-diskusi .chat-msg.me *,
+#view-diskusi .chat-msg.outgoing *,
+#view-diskusi .chat-msg.right *,
+#view-diskusi .chat-msg[data-sender="user"] * {
+    color: #ffffff !important;
+}
+
+/* Bubble pesan sistem / pengajar (kiri) -> putih + teks gelap jelas */
+#view-diskusi .chat-msg.ustadz,
+#view-diskusi .chat-msg.incoming,
+#view-diskusi .chat-msg.left,
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right) {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+#view-diskusi .chat-msg.ustadz *,
+#view-diskusi .chat-msg.incoming *,
+#view-diskusi .chat-msg.left *,
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right) * {
+    color: #0f172a !important;
+}/* =========================================================
+   EDUSANTRI - BUBBLE CHAT BERMOTIF & ELEGAN (DISKUSI)
+   ========================================================= */
+
+#view-diskusi .chat-panel {
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    border: 1.5px solid rgba(20, 108, 67, 0.25) !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Latar chat: motif geometris lembut (tidak menabrak teks) */
+#view-diskusi .chat-box {
+    position: relative !important;
+    min-height: 390px !important;
+    padding: 22px !important;
+    background-color: #eef6f0 !important;
+    background-image:
+        radial-gradient(rgba(20, 108, 67, 0.14) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(217, 164, 65, 0.16) 1.15px, transparent 1.15px) !important;
+    background-size: 24px 24px, 24px 24px !important;
+    background-position: 0 0, 12px 12px !important;
+    overflow-x: hidden !important;
+}
+
+/* Dasar semua bubble */
+#view-diskusi .chat-msg {
+    position: relative !important;
+    z-index: 2 !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    padding: 12px 16px !important;
+    max-width: min(76%, 540px) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Bubble KIRI (EduSantri / Ustaz): putih bersih + aksen emas & motif tipis */
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right) {
+    background: linear-gradient(160deg, #ffffff 0%, #f8faf9 100%) !important;
+    border: 1.5px solid rgba(217, 164, 65, 0.45) !important;
+    border-left: 5px solid #d9a441 !important;
+    color: #0f172a !important;
+}
+
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.35 !important;
+    background-image: radial-gradient(rgba(217, 164, 65, 0.25) 1px, transparent 1px) !important;
+    background-size: 14px 14px !important;
+}
+
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right) * {
+    position: relative !important;
+    z-index: 2 !important;
+    color: #0f172a !important;
+}
+
+/* Bubble KANAN (andin / user): hijau zamrud + motif garis halus & teks putih jelas */
+#view-diskusi .chat-msg.user,
+#view-diskusi .chat-msg.me,
+#view-diskusi .chat-msg.outgoing,
+#view-diskusi .chat-msg.right,
+#view-diskusi .chat-msg[data-sender="user"] {
+    background: linear-gradient(145deg, #0f5c3a 0%, #198754 100%) !important;
+    border: 1.5px solid rgba(254, 240, 138, 0.45) !important;
+    border-right: 5px solid #eab308 !important;
+    color: #ffffff !important;
+}
+
+#view-diskusi .chat-msg.user::before,
+#view-diskusi .chat-msg.me::before,
+#view-diskusi .chat-msg.outgoing::before,
+#view-diskusi .chat-msg.right::before,
+#view-diskusi .chat-msg[data-sender="user"]::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.22 !important;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.28) 0,
+        rgba(255, 255, 255, 0.28) 1px,
+        transparent 1px,
+        transparent 12px
+    ) !important;
+}
+
+#view-diskusi .chat-msg.user *,
+#view-diskusi .chat-msg.me *,
+#view-diskusi .chat-msg.outgoing *,
+#view-diskusi .chat-msg.right *,
+#view-diskusi .chat-msg[data-sender="user"] * {
+    position: relative !important;
+    z-index: 2 !important;
+    color: #ffffff !important;
+}
+
+/* Input bawah lebih rapi */
+#view-diskusi .chat-form {
+    background: #ffffff !important;
+    border-top: 1.5px solid rgba(20, 108, 67, 0.16) !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+}
+
+#view-diskusi .chat-form input {
+    border-radius: 999px !important;
+    padding: 11px 16px !important;
+}
+
+#view-diskusi .chat-form button {
+    border-radius: 999px !important;
+    padding: 11px 22px !important;
+    font-weight: 700 !important;
+}
+/* =========================================================
+   EDUSANTRI - DISKUSI: KEEP BG + BUBBLE TERANG BERMOTIF
+   ========================================================= */
+
+/* Panel luar tetap bersih & ringan, tidak menimpa siluet bawah */
+#view-diskusi .chat-panel {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    border: 1.5px solid rgba(20, 108, 67, 0.22) !important;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+    background: transparent !important;
+}
+
+/* Pertahankan background asli chat-box (tidak diganti total/ditutup motif berat) */
+#view-diskusi .chat-box {
+    position: relative !important;
+    min-height: 390px !important;
+    padding: 22px !important;
+    background-color: transparent !important;
+    overflow-x: hidden !important;
+}
+
+/* Dasar semua bubble */
+#view-diskusi .chat-msg {
+    position: relative !important;
+    z-index: 2 !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    padding: 12px 16px !important;
+    max-width: min(76%, 540px) !important;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Bubble KIRI (EduSantri / Ustaz): putih-emas terang + motif titik halus */
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right) {
+    background: linear-gradient(155deg, #fffbeb 0%, #ffffff 72%) !important;
+    border: 1.5px solid #f59e0b !important;
+    border-left: 5px solid #d97706 !important;
+}
+
+#view-diskusi .chat-msg:not(.user):not(.me):not(.outgoing):not(.right)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.45 !important;
+    background-image: radial-gradient(rgba(217, 119, 6, 0.22) 1.1px, transparent 1.1px) !important;
+    background-size: 14px 14px !important;
+}
+
+/* Bubble KANAN (andin / pesan keluar): hijau mint-zamrud terang + motif garis lembut */
+#view-diskusi .chat-msg.user,
+#view-diskusi .chat-msg.me,
+#view-diskusi .chat-msg.outgoing,
+#view-diskusi .chat-msg.right,
+#view-diskusi .chat-msg[data-sender="user"] {
+    background: linear-gradient(145deg, #a7f3d0 0%, #d1fae5 60%, #ecfdf5 100%) !important;
+    border: 1.5px solid #10b981 !important;
+    border-right: 5px solid #059669 !important;
+}
+
+#view-diskusi .chat-msg.user::before,
+#view-diskusi .chat-msg.me::before,
+#view-diskusi .chat-msg.outgoing::before,
+#view-diskusi .chat-msg.right::before,
+#view-diskusi .chat-msg[data-sender="user"]::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    opacity: 0.35 !important;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(5, 150, 105, 0.14) 0,
+        rgba(5, 150, 105, 0.14) 1.2px,
+        transparent 1.2px,
+        transparent 12px
+    ) !important;
+}
+
+/* Jaga teks tetap di atas motif & jelas terbaca */
+#view-diskusi .chat-msg > * {
+    position: relative !important;
+    z-index: 2 !important;
+    color: #0f172a !important;
+}
+
+/* Bar input bawah tetap bersih & selaras */
+#view-diskusi .chat-form {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-top: 1.5px solid rgba(16, 185, 129, 0.25) !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+}
+
+#view-diskusi .chat-form input {
+    border-radius: 999px !important;
+    padding: 11px 16px !important;
+}
+
+#view-diskusi .chat-form button {
+    border-radius: 999px !important;
+    padding: 11px 22px !important;
+    font-weight: 700 !important;
+}
+/* =========================================================
+   EDUSANTRI - KOTAK CHAT: WARNA LEMBUT + MOTIF BUNGA & BURUNG
+   ========================================================= */
+
+#view-diskusi .chat-box {
+    position: relative !important;
+    min-height: 390px !important;
+    padding: 22px !important;
+    /* Latar gradasi hijau mint ke krem-langit lembut (bukan putih bintik-bintik) */
+    background-color: #e6f5ec !important;
+    background-image:
+        /* Motif bunga & burung halus (SVG) */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Bunga sudut kiri atas --%3E%3Cg transform='translate(42 44)' opacity='0.28'%3E%3Cellipse cx='0' cy='-12' rx='6' ry='11' fill='%23f59e0b'/%3E%3Cellipse cx='0' cy='12' rx='6' ry='11' fill='%23f59e0b'/%3E%3Cellipse cx='-12' cy='0' rx='11' ry='6' fill='%23f59e0b'/%3E%3Cellipse cx='12' cy='0' rx='11' ry='6' fill='%23f59e0b'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23d97706'/%3E%3C/g%3E%3C!-- Bunga kecil kanan bawah --%3E%3Cg transform='translate(138 134) scale(0.8)' opacity='0.24'%3E%3Cellipse cx='0' cy='-12' rx='6' ry='11' fill='%2310b981'/%3E%3Cellipse cx='0' cy='12' rx='6' ry='11' fill='%2310b981'/%3E%3Cellipse cx='-12' cy='0' rx='11' ry='6' fill='%2310b981'/%3E%3Cellipse cx='12' cy='0' rx='11' ry='6' fill='%2310b981'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23059669'/%3E%3C/g%3E%3C!-- Burung terbang 1 --%3E%3Cpath d='M110 46 Q118 36 126 46 Q134 36 142 46' stroke='%230f766e' stroke-width='2.4' opacity='0.28'/%3E%3C!-- Burung terbang 2 --%3E%3Cpath d='M36 132 Q42 124 48 132 Q54 124 60 132' stroke='%230f766e' stroke-width='2' opacity='0.24'/%3E%3C!-- Daun kecil --%3E%3Cpath d='M86 92 C94 82, 106 82, 102 94 C94 100, 88 98, 86 92 Z' fill='%2316a34a' opacity='0.18'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(155deg, #dcf5e7 0%, #eef9f2 48%, #fef9e7 100%) !important;
+    background-size: 180px 180px, 100% 100% !important;
+    background-repeat: repeat, no-repeat !important;
+    overflow-x: hidden !important;
+}
+
+/* Matikan sisa bintik-bintik putih/titik dari aturan lama */
+#view-diskusi .chat-box::before,
+#view-diskusi .chat-box::after {
+    content: none !important;
+    background: none !important;
+}
+/* =========================================================
+   EDUSANTRI - MOTIF BUNGA, BINTANG & BURUNG (PROGRES BELAJAR)
+   ========================================================= */
+
+/* 1. FIQIH - THAHARAH -> Motif Bunga Lembut */
+#berandaProgress > *:nth-child(1)::before,
+#detailProgress > *:nth-child(1)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    opacity: 0.7 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(48 48)' opacity='0.24'%3E%3Cellipse cx='0' cy='-11' rx='5' ry='10' fill='%2315803d'/%3E%3Cellipse cx='0' cy='11' rx='5' ry='10' fill='%2315803d'/%3E%3Cellipse cx='-11' cy='0' rx='10' ry='5' fill='%2315803d'/%3E%3Cellipse cx='11' cy='0' rx='10' ry='5' fill='%2315803d'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23eab308'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 96px 96px !important;
+    background-repeat: repeat !important;
+}
+
+/* 2. NAHWU -> Motif Bintang / Geometris Islami Lembut */
+#berandaProgress > *:nth-child(2)::before,
+#detailProgress > *:nth-child(2)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    opacity: 0.7 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='translate(48 48)' fill='none' stroke='%231d4ed8' stroke-width='1.6' opacity='0.24'%3E%3Cpolygon points='0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%233b82f6' stroke='none'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 96px 96px !important;
+    background-repeat: repeat !important;
+}
+
+/* 3. BAHASA ARAB -> Motif Burung Terbang & Daun Lembut */
+#berandaProgress > *:nth-child(3)::before,
+#detailProgress > *:nth-child(3)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    opacity: 0.72 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='96' viewBox='0 0 112 96'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 44 Q32 34 40 44 Q48 34 56 44' stroke='%237e22ce' stroke-width='2.1' opacity='0.26'/%3E%3Cpath d='M74 62 C82 52, 96 52, 91 64 C82 70, 76 68, 74 62 Z' fill='%23a855f7' opacity='0.18'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 112px 96px !important;
+    background-repeat: repeat !important;
+}
+
+/* 4. KARTU BESAR "NILAI RATA-RATA KUIS" -> Motif Bintang Emas & Lengkung Halus */
+#view-progres .summary-card,
+#view-progres .score-card,
+#view-progres .avg-card,
+#view-progres .main-content > div:last-of-type {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    background: linear-gradient(135deg, #0b5335 0%, #146c43 52%, #1d8a58 100%) !important;
+    box-shadow: 0 14px 30px rgba(15, 92, 58, 0.2) !important;
+}
+
+#view-progres .summary-card::before,
+#view-progres .score-card::before,
+#view-progres .avg-card::before,
+#view-progres .main-content > div:last-of-type::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(60 60)' fill='none' stroke='%23fde68a' stroke-width='1.5' opacity='0.18'%3E%3Crect x='-18' y='-18' width='36' height='36'/%3E%3Crect x='-18' y='-18' width='36' height='36' transform='rotate(45)'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23fde68a' stroke='none'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 120px 120px !important;
+    background-repeat: repeat !important;
+}
+
+#view-progres .summary-card > *,
+#view-progres .score-card > *,
+#view-progres .avg-card > *,
+#view-progres .main-content > div:last-of-type > * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+/* =========================================================
+   EDUSANTRI - MODAL MATERI: TERANG, BERMOTIF & RAPI
+   ========================================================= */
+
+/* Kotak modal utama */
+#modalBackdrop .modal-card {
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    border: 2px solid #86efac !important;
+    background: linear-gradient(155deg, #ecfdf5 0%, #ffffff 55%, #fffbeb 100%) !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* Header modal lebih cerah + motif bintang Islami emas halus */
+#modalBackdrop .modal-header {
+    background: linear-gradient(120deg, #15803d 0%, #16a34a 55%, #22c55e 100%) !important;
+    padding: 16px 22px !important;
+    border-bottom: 3px solid #eab308 !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+#modalBackdrop .modal-header::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg transform='translate(45 45)' fill='none' stroke='%23fef08a' stroke-width='1.5' opacity='0.28'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 90px 90px !important;
+}
+
+#modalBackdrop .modal-header * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Area isi materi: lebih terang + motif bunga lembut */
+#modalBackdrop .modal-body {
+    position: relative !important;
+    padding: 24px 26px !important;
+    background-color: #f4fbf7 !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg transform='translate(116 34)' opacity='0.18'%3E%3Cellipse cx='0' cy='-11' rx='5' ry='10' fill='%2316a34a'/%3E%3Cellipse cx='0' cy='11' rx='5' ry='10' fill='%2316a34a'/%3E%3Cellipse cx='-11' cy='0' rx='10' ry='5' fill='%2316a34a'/%3E%3Cellipse cx='11' cy='0' rx='10' ry='5' fill='%2316a34a'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23eab308'/%3E%3C/g%3E%3Cg transform='translate(32 118) scale(0.85)' opacity='0.16'%3E%3Cellipse cx='0' cy='-11' rx='5' ry='10' fill='%23eab308'/%3E%3Cellipse cx='0' cy='11' rx='5' ry='10' fill='%23eab308'/%3E%3Cellipse cx='-11' cy='0' rx='10' ry='5' fill='%23eab308'/%3E%3Cellipse cx='11' cy='0' rx='10' ry='5' fill='%23eab308'/%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%2316a34a'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(155deg, #ecfdf5 0%, #ffffff 55%, #fffbeb 100%) !important;
+    background-size: 150px 150px, 100% 100% !important;
+}
+
+/* Judul & teks materi lebih besar, tegas, dan enak dibaca */
+#modalBackdrop .modal-body h3,
+#modalBackdrop .modal-body h4 {
+    font-size: 1.4rem !important;
+    font-weight: 800 !important;
+    color: #0f5132 !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px dashed rgba(22, 163, 74, 0.3) !important;
+}
+
+#modalBackdrop .modal-body p {
+    font-size: 1.08rem !important;
+    line-height: 1.75 !important;
+    color: #1e293b !important;
+    margin-bottom: 12px !important;
+}
+
+/* Bar navigasi bawah: tombol kapsul rapi (tidak terlalu bulat/tinggi) */
+#modalBackdrop .modal-footer,
+#modalBackdrop .materi-nav,
+#modalBackdrop .pager {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 14px 20px !important;
+    background: #ffffff !important;
+    border-top: 1.5px solid #d1fae5 !important;
+    border-radius: 16px !important;
+    margin-top: 18px !important;
+}
+
+#modalBackdrop .modal-footer button,
+#modalBackdrop .materi-nav button,
+#modalBackdrop .pager button {
+    min-height: 44px !important;
+    padding: 10px 22px !important;
+    border-radius: 999px !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.16) !important;
+}
+
+#modalBackdrop .modal-footer button:disabled,
+#modalBackdrop .materi-nav button:disabled,
+#modalBackdrop .pager button:disabled {
+    background: #bbf7d0 !important;
+    color: #166534 !important;
+    box-shadow: none !important;
+    opacity: 0.75 !important;
+}
+/* =========================================================
+   EDUSANTRI - MODAL: KOTAK TULISAN BERWARNA, TEBAL & TOMBOL RAPI
+   ========================================================= */
+
+/* Kotak tulisan materi di dalam modal (bukan krem/putih polos lagi) */
+#modalBackdrop .modal-body > div:first-child,
+#modalBackdrop .modal-body .materi-content,
+#modalBackdrop .modal-body .content-box,
+#modalBackdrop .modal-body article {
+    background: linear-gradient(155deg, #dcfce7 0%, #f0fdf4 55%, #fefce8 100%) !important;
+    border: 2px solid #86efac !important;
+    border-left: 6px solid #15803d !important;
+    border-radius: 18px !important;
+    padding: 22px 24px !important;
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.08) !important;
+}
+
+/* Judul di dalam kotak tulisan */
+#modalBackdrop .modal-body h3,
+#modalBackdrop .modal-body h4 {
+    font-size: 1.48rem !important;
+    font-weight: 800 !important;
+    color: #064e3b !important;
+    letter-spacing: -0.015em !important;
+    margin: 0 0 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid rgba(21, 128, 61, 0.25) !important;
+}
+
+/* Isi paragraf lebih tebal, besar, dan rapi */
+#modalBackdrop .modal-body p {
+    font-size: 1.12rem !important;
+    font-weight: 600 !important;
+    line-height: 1.75 !important;
+    color: #0f172a !important;
+    margin: 0 0 12px !important;
+}
+
+/* Bar navigasi bawah: sejajar rapi */
+#modalBackdrop .modal-body .modal-footer,
+#modalBackdrop .modal-body .materi-nav,
+#modalBackdrop .modal-body .pager,
+#modalBackdrop .modal-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+    padding: 12px 18px !important;
+    background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 50%, #f0fdf4 100%) !important;
+    border: 1.5px solid #86efac !important;
+    border-radius: 16px !important;
+}
+
+/* Tulisan "Halaman 1 dari 4" lebih tegas */
+#modalBackdrop .modal-footer span,
+#modalBackdrop .materi-nav span,
+#modalBackdrop .pager span,
+#modalBackdrop .page-info {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    color: #065f46 !important;
+    background: #dcfce7 !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+}
+
+/* Tombol "← Sebelumnya" & "Selanjutnya →" bentuk kapsul mendatar & rapi */
+#modalBackdrop .modal-footer button,
+#modalBackdrop .materi-nav button,
+#modalBackdrop .pager button,
+#modalBackdrop button.btn-prev,
+#modalBackdrop button.btn-next {
+    height: auto !important;
+    min-height: 44px !important;
+    width: auto !important;
+    min-width: 148px !important;
+    padding: 10px 22px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    font-size: 0.98rem !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    border: none !important;
+    background: linear-gradient(135deg, #15803d, #16a34a) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(21, 128, 61, 0.24) !important;
+    cursor: pointer !important;
+}
+
+#modalBackdrop .modal-footer button:disabled,
+#modalBackdrop .materi-nav button:disabled,
+#modalBackdrop .pager button:disabled {
+    background: #cbd5e1 !important;
+    color: #475569 !important;
+    box-shadow: none !important;
+    opacity: 0.85 !important;
+    cursor: not-allowed !important;
+}
+/* =========================================================
+   EDUSANTRI - FIX TOMBOL SELANJUTNYA & SEBELUMNYA (MODAL)
+   ========================================================= */
+
+#modalBackdrop .modal-footer button,
+#modalBackdrop .materi-nav button,
+#modalBackdrop .pager button,
+#modalBackdrop button.btn-prev,
+#modalBackdrop button.btn-next,
+#modalBackdrop .modal-body button {
+    width: auto !important;
+    min-width: 162px !important;
+    height: 46px !important;
+    padding: 0 24px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    background: linear-gradient(135deg, #14532d 0%, #16a34a 100%) !important;
+    color: #ffffff !important;
+    border: 2px solid #bbf7d0 !important;
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Pastikan teks/ikon/span di dalam tombol ikut putih & jelas */
+#modalBackdrop .modal-footer button *,
+#modalBackdrop .materi-nav button *,
+#modalBackdrop .pager button *,
+#modalBackdrop button.btn-prev *,
+#modalBackdrop button.btn-next * {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Tombol nonaktif (misal Sebelumnya di halaman 1) tetap terbaca */
+#modalBackdrop .modal-footer button:disabled,
+#modalBackdrop .materi-nav button:disabled,
+#modalBackdrop .pager button:disabled,
+#modalBackdrop button.btn-prev:disabled,
+#modalBackdrop button.btn-next:disabled {
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    opacity: 0.95 !important;
+}
+/* === RAPikan KARTU INFORMASI PENGAJAR (CSS SAJA) === */
+
+/* 1. Reset dulu aturan lama yang sempat numpuk di semua .panel */
+.dashboard .view .panel::before,
+.dashboard .view .panel::after {
+    content: none !important;
+}
+
+/* 2. Target khusus kartu Informasi Pengajar (pakai :has() untuk browser modern + fallback class) */
+.dashboard .view.active .panel:has(h1, h2, h3, h4),
+.dashboard .info-pengajar-card,
+.dashboard .informasi-pengajar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 122px;
+    padding: 22px 32px 22px 116px !important;
+    margin-top: 18px;
+    border-radius: 18px;
+    color: #ffffff !important;
+    border: 2px solid #d4af37 !important;
+    box-shadow: 0 10px 24px rgba(6, 56, 35, 0.22) !important;
+
+    /* Warna hijau emerald + motif Islami + mandala di kanan */
+    background-color: #0b5d3b !important;
+    background-image:
+        radial-gradient(circle at 88% 50%, rgba(163, 240, 198, 0.14) 0 40px, transparent 42px),
+        repeating-conic-gradient(
+            from 0deg at 88% 50%,
+            rgba(243, 203, 101, 0.22) 0deg 10deg,
+            transparent 10deg 20deg,
+            rgba(182, 238, 205, 0.14) 20deg 30deg,
+            transparent 30deg 40deg
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(243, 203, 101, 0.11) 0 2px,
+            transparent 2px 14px
+        ),
+        linear-gradient(95deg, #06442b 0%, #0e6f46 52%, #0a5837 100%) !important;
+    background-size: 100% 100%, 250px 250px, 100% 100%, cover !important;
+    background-position: center, 88% center, center, center !important;
+    background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
+}
+
+/* Jangan terapkan ke panel di tab Kelola Materi / Kelola Kuis / Diskusi / Progres */
+.dashboard .view[id*="materi"] .panel,
+.dashboard .view[id*="kuis"] .panel,
+.dashboard .view[id*="quiz"] .panel,
+.dashboard .view[id*="progres"] .panel,
+.dashboard .view[id*="diskusi"] .panel {
+    padding: 23px !important;
+    min-height: auto;
+    color: var(--text) !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+}
+
+/* Bingkai dalam emas tipis */
+.dashboard .view.active .panel:has(h1, h2, h3, h4)::before,
+.dashboard .info-pengajar-card::before,
+.dashboard .informasi-pengajar::before {
+    content: "" !important;
+    position: absolute;
+    inset: 6px;
+    border-radius: 13px;
+    border: 1px solid rgba(243, 203, 101, 0.42);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Avatar Ustaz di sisi kiri (tidak menimpa teks karena padding-left 116px) */
+.dashboard .view.active .panel:has(h1, h2, h3, h4)::after,
+.dashboard .info-pengajar-card::after,
+.dashboard .informasi-pengajar::after {
+    content: "" !important;
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2.5px solid #f3cb65;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    z-index: 2;
+    background-color: #166844;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23166844'/%3E%3Cpath d='M16 80c2-18 11-28 24-28s22 10 24 28z' fill='%23233038'/%3E%3Cpath d='M33 52l7 14 7-14-7 5z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='36' r='13' fill='%23f2c49b'/%3E%3Cpath d='M27 30c0-8 5-13 13-13s13 5 13 13z' fill='%23ffffff'/%3E%3Cpath d='M27 38c1 10 6 16 13 16s12-6 13-16c-3 5-7 8-13 8s-10-3-13-8z' fill='%23233038'/%3E%3C/svg%3E");
+}
+
+/* Matikan avatar di tab selain beranda */
+.dashboard .view[id*="materi"] .panel::after,
+.dashboard .view[id*="kuis"] .panel::after,
+.dashboard .view[id*="quiz"] .panel::after,
+.dashboard .view[id*="progres"] .panel::after,
+.dashboard .view[id*="diskusi"] .panel::after {
+    content: none !important;
+}
+
+/* Pastikan judul & deskripsi jelas, rapi, dan di atas layer */
+.dashboard .view.active .panel:has(h1, h2, h3, h4) > *,
+.dashboard .info-pengajar-card > *,
+.dashboard .informasi-pengajar > * {
+    position: relative;
+    z-index: 3;
+}
+
+.dashboard .view.active .panel:has(h1, h2, h3, h4) h2,
+.dashboard .view.active .panel:has(h1, h2, h3, h4) h3,
+.dashboard .info-pengajar-card h2,
+.dashboard .info-pengajar-card h3 {
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0 0 8px;
+    padding-bottom: 7px;
+    width: fit-content;
+    border-bottom: 3px solid #f3cb65;
+}
+
+.dashboard .view.active .panel:has(h1, h2, h3, h4) p,
+.dashboard .info-pengajar-card p {
+    color: #eefaf2 !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .dashboard .view.active .panel:has(h1, h2, h3, h4) {
+        padding: 106px 20px 22px !important;
+        text-align: center;
+        align-items: center;
+    }
+
+    .dashboard .view.active .panel:has(h1, h2, h3, h4)::after {
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+/* === PROFIL OTOMATIS USTAZ / USTAZAH DI INFORMASI PENGAJAR === */
+
+/* Mode USTAZ */
+.dashboard[data-role="ustaz"] .view.active .panel:has(h1, h2, h3, h4)::after,
+.dashboard[data-role="ustaz"] .info-pengajar-card::after,
+.dashboard[data-role="ustaz"] .informasi-pengajar::after {
+    content: "" !important;
+    background-color: #166844 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23166844'/%3E%3Cpath d='M16 80c2-18 11-28 24-28s22 10 24 28z' fill='%23233038'/%3E%3Cpath d='M33 52l7 14 7-14-7 5z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='36' r='13' fill='%23f2c49b'/%3E%3Cpath d='M27 30c0-8 5-13 13-13s13 5 13 13z' fill='%23ffffff'/%3E%3Cpath d='M27 38c1 10 6 16 13 16s12-6 13-16c-3 5-7 8-13 8s-10-3-13-8z' fill='%23233038'/%3E%3C/svg%3E") !important;
+}
+
+/* Mode USTAZAH */
+.dashboard[data-role="ustazah"] .view.active .panel:has(h1, h2, h3, h4)::after,
+.dashboard[data-role="ustazah"] .info-pengajar-card::after,
+.dashboard[data-role="ustazah"] .informasi-pengajar::after {
+    content: "" !important;
+    background-color: #1d6349 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%231d6349'/%3E%3Cpath d='M13 80c1-28 10-56 27-56s26 28 27 56z' fill='%23f3cb65'/%3E%3Cpath d='M19 49c0-18 8-32 21-32s21 14 21 32c-5-5-12-8-21-8s-16 3-21 8z' fill='%23fff8e1'/%3E%3Ccircle cx='40' cy='39' r='12' fill='%23f2c49b'/%3E%3Cpath d='M28 37c2-11 7-16 12-16s10 5 12 16c-4-4-8-6-12-6s-8 2-12 6z' fill='%23ffffff'/%3E%3C/svg%3E") !important;
+}
+
+/* Tetap bersih di tab Kelola Materi, Kelola Kuis, Progres, Diskusi */
+.dashboard .view[id*="materi"] .panel::after,
+.dashboard .view[id*="kuis"] .panel::after,
+.dashboard .view[id*="quiz"] .panel::after,
+.dashboard .view[id*="progres"] .panel::after,
+.dashboard .view[id*="diskusi"] .panel::after {
+    content: none !important;
+}
+/* Mode USTAZAH: hijab hijau sage (bukan putih), tanpa cadar */
+.dashboard[data-role="ustazah"] .view.active .panel:has(h1, h2, h3, h4)::after,
+.dashboard[data-role="ustazah"] .info-pengajar-card::after,
+.dashboard[data-role="ustazah"] .informasi-pengajar::after {
+    content: "" !important;
+    background-color: #1d6349 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%231d6349'/%3E%3C!-- Baju / gamis --%3E%3Cpath d='M16 80c2-17 10-26 24-26s22 9 24 26z' fill='%23f3cb65'/%3E%3C!-- Hijab hijau sage --%3E%3Cpath d='M22 60c0-25 7-42 18-42s18 17 18 42c-5-4-11-6-18-6s-13 2-18 6z' fill='%23a8d5ba'/%3E%3C!-- Wajah --%3E%3Cellipse cx='40' cy='40' rx='11' ry='12.5' fill='%23f4c8a2'/%3E%3C!-- Pipi --%3E%3Ccircle cx='33' cy='43' r='2' fill='%23e89c8a' fill-opacity='0.55'/%3E%3Ccircle cx='47' cy='43' r='2' fill='%23e89c8a' fill-opacity='0.55'/%3E%3C!-- Alis --%3E%3Cpath d='M33 35.5q2.8-1.8 5.2 0M41.8 35.5q2.4-1.8 5.2 0' stroke='%233d2c24' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C!-- Mata --%3E%3Ccircle cx='35.5' cy='39.2' r='1.65' fill='%2325302b'/%3E%3Ccircle cx='44.5' cy='39.2' r='1.65' fill='%2325302b'/%3E%3C!-- Senyum --%3E%3Cpath d='M37 46q3 2.8 6 0' stroke='%239e5b52' stroke-width='1.65' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") !important;
+}
+/* === SIDEBAR KIRI: HIJAU EMERALD KALEM + MOTIF (BUKAN PUTIH POLOS) === */
+.dashboard .sidebar {
+    background-color: #0b4a31 !important;
+    background-image:
+        var(--islamic-pattern),
+        linear-gradient(180deg, #063823 0%, #0d5b3c 55%, #08422b 100%) !important;
+    background-size: 110px 110px, cover !important;
+    background-position: left top, center !important;
+    background-repeat: repeat, no-repeat !important;
+    border-right: 1.5px solid rgba(243, 203, 101, 0.42) !important;
+    color: #ffffff !important;
+}
+
+/* Siluet masjid di bawah sidebar ikut disesuaikan */
+.dashboard .sidebar::after {
+    opacity: 0.55;
+    filter: brightness(0.65) contrast(1.2);
+}
+
+/* Brand & judul EduSantri */
+.dashboard .sidebar-brand,
+.dashboard .sidebar-brand h2 {
+    color: #ffffff !important;
+}
+
+.dashboard .sidebar-brand span {
+    background: rgba(243, 203, 101, 0.18) !important;
+    color: #f6d37a !important;
+    border: 1.5px solid rgba(243, 203, 101, 0.65);
+}
+
+/* Kotak profil di sidebar */
+.dashboard .profile-box {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(243, 203, 101, 0.35) !important;
+    backdrop-filter: blur(4px);
+}
+
+.dashboard .profile-details strong {
+    color: #ffffff !important;
+}
+
+.dashboard .profile-details small {
+    color: #d8efe2 !important;
+}
+
+.dashboard .avatar {
+    background: #f3cb65 !important;
+    color: #083b26 !important;
+}
+
+/* Label menu */
+.dashboard .menu-label {
+    color: #f3cb65 !important;
+}
+
+/* Item navigasi */
+.dashboard .nav-item {
+    color: #e4f5eb !important;
+}
+
+.dashboard .nav-item:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff6d6 !important;
+}
+
+.dashboard .nav-item.active {
+    background: linear-gradient(135deg, #f3cb65 0%, #d4af37 100%) !important;
+    color: #073824 !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Catatan bawah & tombol keluar */
+.dashboard .sidebar-note {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(243, 203, 101, 0.3) !important;
+}
+
+.dashboard .sidebar-note p {
+    color: #e9f7ef !important;
+}
+
+.dashboard .logout-button {
+    background: rgba(255, 118, 104, 0.18) !important;
+    border: 1px solid rgba(255, 179, 171, 0.45) !important;
+    color: #ffd7d2 !important;
+}
+
+.dashboard .logout-button:hover {
+    background: rgba(255, 118, 104, 0.3) !important;
+}
+/* === TOMBOL KELUAR LEBIH JELAS & KONTRAS === */
+.dashboard .logout-button {
+    background: linear-gradient(135deg, #e5484d 0%, #c62828 100%) !important;
+    border: 1.5px solid #ffb4b4 !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.4px;
+    box-shadow: 0 6px 16px rgba(120, 14, 18, 0.38) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.dashboard .logout-button:hover {
+    background: linear-gradient(135deg, #f05257 0%, #d32f2f 100%) !important;
+    border-color: #ffe0e0 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 9px 20px rgba(120, 14, 18, 0.5) !important;
+}
+
+.dashboard .logout-button:active {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
+/* === MOTIF ISLAMI & AKSEN EMAS PADA KOTAK NILAI RATA-RATA KUIS === */
+.dashboard .score-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 28px 32px;
+    border: 2px solid rgba(243, 203, 101, 0.72) !important;
+    box-shadow: 0 12px 26px rgba(6, 56, 35, 0.22) !important;
+    background-color: #0b5d3b !important;
+    background-image:
+        radial-gradient(circle at 12% 50%, rgba(243, 203, 101, 0.16) 0 70px, transparent 72px),
+        radial-gradient(circle at 88% 50%, rgba(163, 240, 198, 0.14) 0 75px, transparent 77px),
+        repeating-conic-gradient(
+            from 0deg at 88% 50%,
+            rgba(243, 203, 101, 0.18) 0deg 12deg,
+            transparent 12deg 24deg
+        ),
+        var(--islamic-pattern),
+        linear-gradient(105deg, #053823 0%, #0d6841 52%, #08492e 100%) !important;
+    background-size: 100% 100%, 100% 100%, 240px 240px, 110px 110px, cover !important;
+    background-position: center, center, 88% center, left top, center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat !important;
+}
+
+/* Bingkai dalam emas tipis & ornamen sudut */
+.dashboard .score-panel::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 14px;
+    border: 1px solid rgba(243, 203, 101, 0.36);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Rosette / bintang halus di sisi kiri */
+.dashboard .score-panel::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 96px;
+    height: 96px;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23f3cb65' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='42'/%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3Cpath d='M50 6 L63 37 L94 50 L63 63 L50 94 L37 63 L6 50 L37 37 Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Pastikan teks & angka nilai tetap kontras di atas motif */
+.dashboard .score-panel > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dashboard .score-panel h1 {
+    color: #fff3c4 !important;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.dashboard .score-panel p {
+    color: #e6f6ec !important;
+}
+/* 1. SANTRI (Santriwati: hijab putih bersih + aksen hijau emerald & emas) */
+.dashboard .sidebar .avatar,
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard.is-santri .sidebar .avatar {
+    background-color: #166844 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23166844'/%3E%3C!-- Baju / gamis emerald --%3E%3Cpath d='M16 80c2-16 10-25 24-25s22 9 24 25z' fill='%230d4b32'/%3E%3C!-- Garis emas tipis di kerah --%3E%3Cpath d='M30 57l10 7 10-7' fill='none' stroke='%23f3cb65' stroke-width='2'/%3E%3C!-- Hijab putih santriwati --%3E%3Cpath d='M22 60c0-24 7-41 18-41s18 17 18 41c-5-4-11-6-18-6s-13 2-18 6z' fill='%23ffffff'/%3E%3C!-- Wajah --%3E%3Cellipse cx='40' cy='40' rx='10.8' ry='12' fill='%23f5caa5'/%3E%3C!-- Pipi --%3E%3Ccircle cx='33.2' cy='43' r='2' fill='%23ec9f96' fill-opacity='0.6'/%3E%3Ccircle cx='46.8' cy='43' r='2' fill='%23ec9f96' fill-opacity='0.6'/%3E%3C!-- Mata & senyum --%3E%3Ccircle cx='35.8' cy='39' r='1.65' fill='%231d2b2b'/%3E%3Ccircle cx='44.2' cy='39' r='1.65' fill='%231d2b2b'/%3E%3Cpath d='M36.5 45.2q3.5 3.4 7 0' stroke='%239e5b52' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") !important;
+}
+/* 1. SANTRI (Khusus Santriwati: jilbab putih lis biru abu-abu, tanpa mata, pipi merona, senyum ceria) */
+.dashboard .sidebar .avatar,
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard.is-santri .sidebar .avatar {
+    background-color: #eef5f9 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23eef5f9'/%3E%3C!-- Seragam putih & lengan --%3E%3Cpath d='M16 80c2-16 10-24 24-24s22 8 24 24z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2'/%3E%3Cpath d='M25 80c1-7 6-11 15-11s14 4 15 11z' fill='%235b6b88'/%3E%3C!-- Jilbab putih panjang membulat --%3E%3Cpath d='M20 55c-2-23 7-42 20-42s22 19 20 42c-3 8-11 13-20 13s-17-5-20-13z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2.2'/%3E%3C!-- Garis dalam jilbab --%3E%3Cpath d='M26 37c0-11 6-19 14-19s14 8 14 19' fill='none' stroke='%235b6b88' stroke-width='1.8'/%3E%3C!-- Wajah (tanpa mata) --%3E%3Cellipse cx='40' cy='38' rx='11.5' ry='12.5' fill='%23fde2ce'/%3E%3C!-- Pipi merona bulat --%3E%3Ccircle cx='32' cy='40.5' r='3.6' fill='%23f49f9f' fill-opacity='0.78'/%3E%3Ccircle cx='48' cy='40.5' r='3.6' fill='%23f49f9f' fill-opacity='0.78'/%3E%3C!-- Senyum lebar terbuka --%3E%3Cpath d='M35 42.2h10c0 4.2-2.2 6.5-5 6.5s-5-2.3-5-6.5z' fill='%238c2d2d'/%3E%3Cpath d='M36.5 46.8c1-1.3 2.2-1.8 3.5-1.8s2.5 0.5 3.5 1.8c-1 1.2-2.2 1.7-3.5 1.7s-2.5-0.5-3.5-1.7z' fill='%23ea7e7e'/%3E%3C!-- Lipatan lembut jilbab --%3E%3Cpath d='M34 55q6 3.5 12 0' fill='none' stroke='%235b6b88' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+/* === SEMBUNYIKAN TOTAL HURUF / INISIAL DI DALAM AVATAR === */
+.dashboard .sidebar .avatar,
+.dashboard .sidebar .avatar * {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px !important;
+    opacity: 0 !important;
+}
+
+/* Pastikan gambar latar avatar tetap terlihat penuh */
+.dashboard .sidebar .avatar {
+    opacity: 1 !important;
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+/* === KUNCI AVATAR SIDEBAR PER ROLE (TIDAK SALING TIMPA) === */
+.dashboard .sidebar .avatar {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #f3cb65 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+}
+
+.dashboard .sidebar .avatar,
+.dashboard .sidebar .avatar * {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px !important;
+}
+
+/* SANTRI (hanya saat role santri atau belum ada role ustaz/ustazah) */
+.dashboard:not([data-role="ustaz"]):not([data-role="ustazah"]):not(.is-ustaz):not(.is-ustazah) .sidebar .avatar,
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard.is-santri .sidebar .avatar {
+    background-color: #eef5f9 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23eef5f9'/%3E%3Cpath d='M16 80c2-16 10-24 24-24s22 8 24 24z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2'/%3E%3Cpath d='M25 80c1-7 6-11 15-11s14 4 15 11z' fill='%235b6b88'/%3E%3Cpath d='M20 55c-2-23 7-42 20-42s22 19 20 42c-3 8-11 13-20 13s-17-5-20-13z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2.2'/%3E%3Cpath d='M26 37c0-11 6-19 14-19s14 8 14 19' fill='none' stroke='%235b6b88' stroke-width='1.8'/%3E%3Cellipse cx='40' cy='38' rx='11.5' ry='12.5' fill='%23fde2ce'/%3E%3Ccircle cx='32' cy='40.5' r='3.6' fill='%23f49f9f' fill-opacity='0.78'/%3E%3Ccircle cx='48' cy='40.5' r='3.6' fill='%23f49f9f' fill-opacity='0.78'/%3E%3Cpath d='M35 42.2h10c0 4.2-2.2 6.5-5 6.5s-5-2.3-5-6.5z' fill='%238c2d2d'/%3E%3Cpath d='M36.5 46.8c1-1.3 2.2-1.8 3.5-1.8s2.5 0.5 3.5 1.8c-1 1.2-2.2 1.7-3.5 1.7s-2.5-0.5-3.5-1.7z' fill='%23ea7e7e'/%3E%3Cpath d='M34 55q6 3.5 12 0' fill='none' stroke='%235b6b88' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
+/* USTAZ */
+.dashboard[data-role="ustaz"] .sidebar .avatar,
+.dashboard.is-ustaz .sidebar .avatar {
+    background-color: #166844 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23166844'/%3E%3Cpath d='M16 80c2-18 11-28 24-28s22 10 24 28z' fill='%23233038'/%3E%3Cpath d='M33 52l7 14 7-14-7 5z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='36' r='13' fill='%23f2c49b'/%3E%3Cpath d='M27 30c0-8 5-13 13-13s13 5 13 13z' fill='%23ffffff'/%3E%3Cpath d='M27 38c1 10 6 16 13 16s12-6 13-16c-3 5-7 8-13 8s-10-3-13-8z' fill='%23233038'/%3E%3C/svg%3E") !important;
+}
+
+/* USTAZAH (hijab hijau sage, tanpa cadar) */
+.dashboard[data-role="ustazah"] .sidebar .avatar,
+.dashboard.is-ustazah .sidebar .avatar {
+    background-color: #1d6349 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%231d6349'/%3E%3Cpath d='M16 80c2-17 10-26 24-26s22 9 24 26z' fill='%23f3cb65'/%3E%3Cpath d='M22 60c0-25 7-42 18-42s18 17 18 42c-5-4-11-6-18-6s-13 2-18 6z' fill='%23a8d5ba'/%3E%3Cellipse cx='40' cy='40' rx='11' ry='12.5' fill='%23f4c8a2'/%3E%3Ccircle cx='33' cy='43' r='2' fill='%23e89c8a' fill-opacity='0.55'/%3E%3Ccircle cx='47' cy='43' r='2' fill='%23e89c8a' fill-opacity='0.55'/%3E%3Cpath d='M33 35.5q2.8-1.8 5.2 0M41.8 35.5q2.4-1.8 5.2 0' stroke='%233d2c24' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='35.5' cy='39.2' r='1.65' fill='%2325302b'/%3E%3Ccircle cx='44.5' cy='39.2' r='1.65' fill='%2325302b'/%3E%3Cpath d='M37 46q3 2.8 6 0' stroke='%239e5b52' stroke-width='1.65' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") !important;
+}
+/* === AVATAR SIDEBAR TERKUNCI PER ROLE (SANTRI TIDAK AKAN MENIMPA USTAZ/USTAZAH) === */
+.dashboard .sidebar .avatar {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #f3cb65 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+}
+
+/* Sembunyikan huruf inisial (misal "A") di semua role */
+.dashboard .sidebar .avatar,
+.dashboard .sidebar .avatar * {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px !important;
+}
+
+/* 1. KHUSUS SANTRI (Santriwati: jilbab putih lis biru abu-abu, tanpa mata, pipi merona, senyum) */
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard.is-santri .sidebar .avatar {
+    background-color: #eef5f9 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23eef5f9'/%3E%3Cpath d='M16 80c2-16 10-24 24-24s22 8 24 24z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2'/%3E%3Cpath d='M24 80c1-8 6-12 16-12s15 4 16 12z' fill='%235b6b88'/%3E%3Cpath d='M18 65l7 5M62 65l-7 5' stroke='%235b6b88' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M20 55c-2-23 7-42 20-42s22 19 20 42c-3 8-11 13-20 13s-17-5-20-13z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2.2'/%3E%3Cpath d='M26 37c0-11 6-19 14-19s14 8 14 19' fill='none' stroke='%235b6b88' stroke-width='1.8'/%3E%3Cpath d='M33 55q7 4 14 0' fill='none' stroke='%235b6b88' stroke-width='1.6' stroke-linecap='round'/%3E%3Cellipse cx='40' cy='38' rx='11.5' ry='12.5' fill='%23fde2ce'/%3E%3Ccircle cx='31.8' cy='40.8' r='3.8' fill='%23f49f9f' fill-opacity='0.8'/%3E%3Ccircle cx='48.2' cy='40.8' r='3.8' fill='%23f49f9f' fill-opacity='0.8'/%3E%3Cpath d='M34.8 42.2h10.4c0 4.4-2.3 6.8-5.2 6.8s-5.2-2.4-5.2-6.8z' fill='%238c2d2d'/%3E%3Cpath d='M36.5 47c1-1.3 2.2-1.8 3.5-1.8s2.5 0.5 3.5 1.8c-1 1.2-2.2 1.7-3.5 1.7s-2.5-0.5-3.5-1.7z' fill='%23ea7e7e'/%3E%3C/svg%3E") !important;
+}
+
+/* 2. KHUSUS USTAZ (Peci putih + baju gelap + janggut tipis) */
+.dashboard[data-role="ustaz"] .sidebar .avatar,
+.dashboard.is-ustaz .sidebar .avatar {
+    background-color: #166844 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23166844'/%3E%3Cpath d='M16 80c2-18 11-28 24-28s22 10 24 28z' fill='%23233038'/%3E%3Cpath d='M33 52l7 14 7-14-7 5z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='36' r='13' fill='%23f2c49b'/%3E%3Cpath d='M27 30c0-8 5-13 13-13s13 5 13 13z' fill='%23ffffff'/%3E%3Cpath d='M27 38c1 10 6 16 13 16s12-6 13-16c-3 5-7 8-13 8s-10-3-13-8z' fill='%23233038'/%3E%3C/svg%3E") !important;
+}
+
+/* 3. KHUSUS USTAZAH (Hijab hijau sage + gamis emas, tanpa cadar) */
+.dashboard[data-role="ustazah"] .sidebar .avatar,
+.dashboard.is-ustazah .sidebar .avatar {
+    background-color: #1d6349 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%231d6349'/%3E%3Cpath d='M16 80c2-17 10-26 24-26s22 9 24 26z' fill='%23f3cb65'/%3E%3Cpath d='M22 60c0-25 7-42 18-42s18 17 18 42c-5-4-11-6-18-6s-13 2-18 6z' fill='%23a8d5ba'/%3E%3Cellipse cx='40' cy='40' rx='11' ry='12.5' fill='%23f4c8a2'/%3E%3Ccircle cx='33' cy='43' r='2' fill='%23e89c8a' fill-opacity='0.55'/%3E%3Ccircle cx='47' cy='43' r='2' fill='%23e89c8a' fill-opacity='0.55'/%3E%3Cpath d='M33 35.5q2.8-1.8 5.2 0M41.8 35.5q2.4-1.8 5.2 0' stroke='%233d2c24' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='35.5' cy='39.2' r='1.65' fill='%2325302b'/%3E%3Ccircle cx='44.5' cy='39.2' r='1.65' fill='%2325302b'/%3E%3Cpath d='M37 46q3 2.8 6 0' stroke='%239e5b52' stroke-width='1.65' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") !important;
+}
+/* === GANTI AVATAR KHUSUS SANTRI (TERKUNCI PER AKUN / DATA-AVATAR) === */
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard[data-role="santri"][data-avatar="santriwati_hijab_putih"] .sidebar .avatar,
+.dashboard.is-santri .sidebar .avatar {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #f3cb65 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    background-color: #eef5f9 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23eef5f9'/%3E%3Cpath d='M16 80c2-16 10-24 24-24s22 8 24 24z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2'/%3E%3Cpath d='M24 80c1-8 6-12 16-12s15 4 16 12z' fill='%235b6b88'/%3E%3Cpath d='M18 65l7 5M62 65l-7 5' stroke='%235b6b88' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M20 55c-2-23 7-42 20-42s22 19 20 42c-3 8-11 13-20 13s-17-5-20-13z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2.2'/%3E%3Cpath d='M26 37c0-11 6-19 14-19s14 8 14 19' fill='none' stroke='%235b6b88' stroke-width='1.8'/%3E%3Cpath d='M33 55q7 4 14 0' fill='none' stroke='%235b6b88' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M28.5 39c0-7 5-12 11.5-12s11.5 5 11.5 12v4c0 5.5-5 9.5-11.5 9.5s-11.5-4-11.5-9.5z' fill='%23fde2ce'/%3E%3Ccircle cx='32' cy='41.5' r='3.7' fill='%23f49f9f' fill-opacity='0.8'/%3E%3Ccircle cx='48' cy='41.5' r='3.7' fill='%23f49f9f' fill-opacity='0.8'/%3E%3Cpath d='M35 42.8h10c0 4.2-2.2 6.5-5 6.5s-5-2.3-5-6.5z' fill='%238c2d2d'/%3E%3Cpath d='M36.6 47.4c1-1.2 2.1-1.7 3.4-1.7s2.4 0.5 3.4 1.7c-1 1.1-2.1 1.6-3.4 1.6s-2.4-0.5-3.4-1.6z' fill='%23ea7e7e'/%3E%3C/svg%3E") !important;
+}
+
+/* Pastikan huruf inisial di dalam avatar santri tetap tersembunyi */
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard[data-role="santri"] .sidebar .avatar * {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px !important;
+}
+/* === DISKUSI PEMBELAJARAN: PERBESAR TEKS & WARNA BUBBLE === */
+#view-diskusi .chat-message,
+#view-diskusi .message-item,
+#view-diskusi .chat-bubble,
+#view-diskusi [class*="chat"] [class*="msg"],
+#view-diskusi [class*="message"] {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+    color: #163026 !important;
+    text-indent: 0 !important;
+    overflow: visible !important;
+    max-width: min(72%, 560px);
+    padding: 12px 16px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 12px rgba(15, 55, 38, 0.08);
+}
+
+#view-diskusi .chat-message *,
+#view-diskusi .message-item *,
+#view-diskusi .chat-bubble * {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    text-indent: 0 !important;
+    overflow: visible !important;
+}
+
+/* Nama pengirim & badge peran */
+#view-diskusi .chat-sender,
+#view-diskusi .message-sender,
+#view-diskusi .sender-name,
+#view-diskusi strong {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+/* Pesan milik sendiri (kanan) - hijau zamrud lembut */
+#view-diskusi .chat-message.self,
+#view-diskusi .chat-message.outgoing,
+#view-diskusi .message-item.mine,
+#view-diskusi .is-self {
+    background: linear-gradient(135deg, #d8f3e5 0%, #c2ebd6 100%) !important;
+    border: 1.5px solid #2b8a5e !important;
+    color: #0e3826 !important;
+}
+
+/* Pesan dari Ustaz / Ustazah (kiri) - krem emas hangat */
+#view-diskusi .chat-message.teacher,
+#view-diskusi .chat-message.ustaz,
+#view-diskusi .chat-message.ustazah,
+#view-diskusi .is-teacher {
+    background: linear-gradient(135deg, #fff6dc 0%, #fae7b4 100%) !important;
+    border: 1.5px solid #d49b27 !important;
+    color: #4a3105 !important;
+}
+
+/* Pesan sistem / EduSantri - biru langit lembut */
+#view-diskusi .chat-message.system,
+#view-diskusi .chat-message.bot,
+#view-diskusi .is-system {
+    background: linear-gradient(135deg, #e5f1ff 0%, #cfe4ff 100%) !important;
+    border: 1.5px solid #4c84c4 !important;
+    color: #143257 !important;
+}
+
+/* Input tulis pesan biar ikut nyaman dibaca */
+#view-diskusi input[type="text"],
+#view-diskusi textarea,
+#view-diskusi .chat-input {
+    font-size: 15px !important;
+    color: #14261f !important;
+}
+/* === KUNCI PERMANEN AVATAR SANTRI (ANTI BERUBAH SAAT DIKLIK APA SAJA) === */
+.dashboard[data-role="santri"] .sidebar .avatar,
+.dashboard.is-santri .sidebar .avatar,
+#dashboard[data-role="santri"] #profileAvatar,
+#dashboard.is-santri #profileAvatar {
+    position: relative !important;
+    overflow: hidden !important;
+    border: 2px solid #f3cb65 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+    background-color: #eef5f9 !important;
+    background-image: none !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    pointer-events: none !important;
+}
+
+.dashboard[data-role="santri"] .sidebar .avatar::before,
+.dashboard.is-santri .sidebar .avatar::before,
+#dashboard[data-role="santri"] #profileAvatar::before,
+#dashboard.is-santri #profileAvatar::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: #eef5f9 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23eef5f9'/%3E%3Cpath d='M16 80c2-16 10-24 24-24s22 8 24 24z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2'/%3E%3Cpath d='M24 80c1-8 6-12 16-12s15 4 16 12z' fill='%235b6b88'/%3E%3Cpath d='M18 65l7 5M62 65l-7 5' stroke='%235b6b88' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M20 55c-2-23 7-42 20-42s22 19 20 42c-3 8-11 13-20 13s-17-5-20-13z' fill='%23ffffff' stroke='%235b6b88' stroke-width='2.2'/%3E%3Cpath d='M26 37c0-11 6-19 14-19s14 8 14 19' fill='none' stroke='%235b6b88' stroke-width='1.8'/%3E%3Cpath d='M33 55q7 4 14 0' fill='none' stroke='%235b6b88' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M28.5 39c0-7 5-12 11.5-12s11.5 5 11.5 12v4c0 5.5-5 9.5-11.5 9.5s-11.5-4-11.5-9.5z' fill='%23fde2ce'/%3E%3Ccircle cx='32' cy='41.5' r='3.7' fill='%23f49f9f' fill-opacity='0.8'/%3E%3Ccircle cx='48' cy='41.5' r='3.7' fill='%23f49f9f' fill-opacity='0.8'/%3E%3Cpath d='M35 42.8h10c0 4.2-2.2 6.5-5 6.5s-5-2.3-5-6.5z' fill='%238c2d2d'/%3E%3Cpath d='M36.6 47.4c1-1.2 2.1-1.7 3.4-1.7s2.4 0.5 3.4 1.7c-1 1.1-2.1 1.6-3.4 1.6s-2.4-0.5-3.4-1.6z' fill='%23ea7e7e'/%3E%3C/svg%3E") !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+.dashboard[data-role="santri"] .sidebar .avatar::after,
+.dashboard.is-santri .sidebar .avatar::after,
+#dashboard[data-role="santri"] #profileAvatar::after,
+#dashboard.is-santri #profileAvatar::after {
+    content: none !important;
+    display: none !important;
+}
+.btn-delete-msg {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(180, 35, 24, 0.12);
+    color: #9f1d1d;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn-delete-msg:hover {
+    opacity: 1;
+    background: rgba(180, 35, 24, 0.25);
+}
+
+#btnClearChat {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d9534f;
+    background: #fff5f5;
+    color: #b42318;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btnClearChat:hover {
+    background: #fee4e2;
+}
+/* === KOTAK & BUBBLE CHAT LEBIH JELAS, BESAR, DAN MENARIK === */
+#view-diskusi .chat-box,
+#chatBox {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 22px !important;
+    background-color: #f4faf6 !important;
+    background-image:
+        radial-gradient(rgba(15, 118, 110, 0.10) 1.2px, transparent 1.2px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(236, 253, 245, 0.55)) !important;
+    background-size: 24px 24px, 100% 100% !important;
+    border: 1.5px solid #a7f3d0 !important;
+    border-radius: 18px !important;
+}
+
+#view-diskusi .chat-msg {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    width: fit-content !important;
+    max-width: min(640px, 84%) !important;
+    padding: 15px 19px !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* Bubble Santri (kanan): hijau zamrud segar + teks gelap kontras */
+#view-diskusi .chat-msg.user {
+    align-self: flex-end !important;
+    background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%) !important;
+    border: 1.5px solid #10b981 !important;
+    border-right: 5px solid #047857 !important;
+    color: #064e3b !important;
+    box-shadow: 0 6px 16px rgba(4, 120, 87, 0.12) !important;
+}
+
+/* Bubble Ustaz / Ustazah (kiri): hangat terang + aksen emas */
+#view-diskusi .chat-msg.ustadz {
+    align-self: flex-start !important;
+    background: linear-gradient(135deg, #fef9c3 0%, #fffbeb 100%) !important;
+    border: 1.5px solid #f59e0b !important;
+    border-left: 5px solid #b45309 !important;
+    color: #451a03 !important;
+    box-shadow: 0 6px 16px rgba(180, 83, 9, 0.10) !important;
+}
+
+#view-diskusi .chat-msg-top {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+
+#view-diskusi .chat-msg-top strong {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    color: inherit !important;
+}
+
+#view-diskusi .chat-badge {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 3px 11px !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    color: #065f46 !important;
+    border: 1px solid #34d399 !important;
+}
+
+#view-diskusi .chat-msg.ustadz .chat-badge {
+    color: #92400e !important;
+    border-color: #fbbf24 !important;
+}
+
+#view-diskusi .chat-msg p {
+    margin: 0 !important;
+    font-size: 17px !important;
+    line-height: 1.58 !important;
+    font-weight: 500 !important;
+    color: inherit !important;
+    word-break: break-word !important;
+}
+
+/* Input & tombol kirim lebih selaras */
+#view-diskusi .chat-form #chatInput {
+    font-size: 15px !important;
+    padding: 12px 16px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1.5px solid #6ee7b7 !important;
+    border-radius: 12px !important;
+}
+/* Paksa kontras tinggi khusus bubble hijau (Santri) & semua isinya */
+#view-diskusi .chat-msg.user,
+#view-diskusi .chat-msg.user *,
+#chatBox .chat-msg.user,
+#chatBox .chat-msg.user * {
+    color: #052e16 !important;
+    -webkit-text-fill-color: #052e16 !important;
+    opacity: 1 !important;
+}
+
+#view-diskusi .chat-msg.user,
+#chatBox .chat-msg.user {
+    background: #bbf7d0 !important;
+    border: 2px solid #16a34a !important;
+    border-right: 6px solid #14532d !important;
+    box-shadow: 0 6px 16px rgba(20, 83, 45, 0.14) !important;
+}
+
+#view-diskusi .chat-msg.user .chat-badge,
+#chatBox .chat-msg.user .chat-badge {
+    background: #ffffff !important;
+    color: #14532d !important;
+    -webkit-text-fill-color: #14532d !important;
+    border: 1.5px solid #16a34a !important;
+}
+
+/* Pastikan bubble pengajar (kiri) tetap tajam */
+#view-diskusi .chat-msg.ustadz,
+#view-diskusi .chat-msg.ustadz *,
+#chatBox .chat-msg.ustadz,
+#chatBox .chat-msg.ustadz * {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+    opacity: 1 !important;
+}
+
+#view-diskusi .chat-msg.ustadz,
+#chatBox .chat-msg.ustadz {
+    background: #fef08a !important;
+    border: 2px solid #d97706 !important;
+    border-left: 6px solid #92400e !important;
+}
+
+#view-diskusi .chat-msg.ustadz .chat-badge,
+#chatBox .chat-msg.ustadz .chat-badge {
+    background: #fffbeb !important;
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+    border: 1.5px solid #d97706 !important;
+}
+
+/* Perbesar & rapikan teks isi pesan */
+#view-diskusi .chat-msg p,
+#chatBox .chat-msg p {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+}
+/* === POLISH AKHIR DISKUSI EDUSANTRI === */
+#view-diskusi .chat-box,
+#chatBox {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 22px 24px !important;
+    background-color: #f7fbf5 !important;
+    background-image:
+        radial-gradient(circle at 12px 12px, rgba(22, 163, 74, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 36px 36px, rgba(217, 119, 6, 0.07) 1.5px, transparent 1.5px) !important;
+    background-size: 48px 48px !important;
+    border: 1.5px solid #bbf7d0 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 2px 10px rgba(20, 83, 45, 0.05) !important;
+}
+
+#view-diskusi .chat-msg,
+#chatBox .chat-msg {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: fit-content !important;
+    max-width: min(640px, 82%) !important;
+    padding: 14px 18px !important;
+    border-radius: 18px !important;
+    overflow: visible !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+#view-diskusi .chat-msg:hover,
+#chatBox .chat-msg:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* Header nama + badge sejajar rapi */
+#view-diskusi .chat-msg-top,
+#chatBox .chat-msg-top {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    padding-bottom: 6px !important;
+    border-bottom: 1px dashed rgba(20, 83, 45, 0.16) !important;
+}
+
+#view-diskusi .chat-msg.ustadz .chat-msg-top,
+#chatBox .chat-msg.ustadz .chat-msg-top {
+    border-bottom-color: rgba(146, 64, 14, 0.18) !important;
+}
+
+/* Bubble Santri (kanan) */
+#view-diskusi .chat-msg.user,
+#chatBox .chat-msg.user {
+    align-self: flex-end !important;
+    border-bottom-right-radius: 6px !important;
+    background: linear-gradient(160deg, #dcfce7 0%, #bbf7d0 100%) !important;
+    border: 1.5px solid #22c55e !important;
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.12) !important;
+}
+
+#view-diskusi .chat-msg.user::after,
+#chatBox .chat-msg.user::after {
+    content: "" !important;
+    position: absolute !important;
+    right: -8px !important;
+    bottom: 10px !important;
+    border-width: 7px 0 7px 8px !important;
+    border-style: solid !important;
+    border-color: transparent transparent transparent #22c55e !important;
+}
+
+/* Bubble Ustaz / Ustazah (kiri) */
+#view-diskusi .chat-msg.ustadz,
+#chatBox .chat-msg.ustadz {
+    align-self: flex-start !important;
+    border-bottom-left-radius: 6px !important;
+    background: linear-gradient(160deg, #fef9c3 0%, #fde68a 100%) !important;
+    border: 1.5px solid #eab308 !important;
+    box-shadow: 0 8px 20px rgba(161, 98, 7, 0.11) !important;
+}
+
+#view-diskusi .chat-msg.ustadz::before,
+#chatBox .chat-msg.ustadz::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -8px !important;
+    bottom: 10px !important;
+    border-width: 7px 8px 7px 0 !important;
+    border-style: solid !important;
+    border-color: transparent #eab308 transparent transparent !important;
+}
+
+/* Badge lebih tegas & rapi */
+#view-diskusi .chat-badge,
+#chatBox .chat-badge {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    padding: 2px 10px !important;
+    border-radius: 999px !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+}
+
+/* Isi pesan */
+#view-diskusi .chat-msg p,
+#chatBox .chat-msg p {
+    margin: 0 !important;
+    font-size: 16.5px !important;
+    line-height: 1.55 !important;
+    font-weight: 500 !important;
+}
+/* === PALET NON-HIJAU UNTUK BUBBLE DISKUSI (ANTI-TABRAKAN) === */
+#view-diskusi .chat-box,
+#chatBox {
+    background-color: #f8fafc !important;
+    background-image:
+        radial-gradient(circle at 12px 12px, rgba(15, 23, 42, 0.06) 1.4px, transparent 1.4px),
+        radial-gradient(circle at 36px 36px, rgba(14, 165, 233, 0.06) 1.4px, transparent 1.4px) !important;
+    background-size: 48px 48px !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 20px !important;
+}
+
+/* Bubble Santri (kanan): biru muda terang + teks biru tua kontras */
+#view-diskusi .chat-msg.user,
+#chatBox .chat-msg.user {
+    align-self: flex-end !important;
+    border-bottom-right-radius: 6px !important;
+    background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%) !important;
+    border: 1.5px solid #0284c7 !important;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14) !important;
+}
+
+#view-diskusi .chat-msg.user,
+#view-diskusi .chat-msg.user *,
+#chatBox .chat-msg.user,
+#chatBox .chat-msg.user * {
+    color: #0c4a6e !important;
+    -webkit-text-fill-color: #0c4a6e !important;
+    opacity: 1 !important;
+}
+
+#view-diskusi .chat-msg.user .chat-msg-top,
+#chatBox .chat-msg.user .chat-msg-top {
+    border-bottom: 1px dashed rgba(12, 74, 110, 0.22) !important;
+}
+
+#view-diskusi .chat-msg.user .chat-badge,
+#chatBox .chat-msg.user .chat-badge {
+    background: #ffffff !important;
+    color: #0369a1 !important;
+    -webkit-text-fill-color: #0369a1 !important;
+    border: 1px solid #38bdf8 !important;
+}
+
+#view-diskusi .chat-msg.user::after,
+#chatBox .chat-msg.user::after {
+    border-color: transparent transparent transparent #0284c7 !important;
+}
+
+/* Bubble Ustaz / Ustazah (kiri): putih gading + aksen emas hangat */
+#view-diskusi .chat-msg.ustadz,
+#chatBox .chat-msg.ustadz {
+    align-self: flex-start !important;
+    border-bottom-left-radius: 6px !important;
+    background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border: 1.5px solid #d97706 !important;
+    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.12) !important;
+}
+
+#view-diskusi .chat-msg.ustadz,
+#view-diskusi .chat-msg.ustadz *,
+#chatBox .chat-msg.ustadz,
+#chatBox .chat-msg.ustadz * {
+    color: #451a03 !important;
+    -webkit-text-fill-color: #451a03 !important;
+    opacity: 1 !important;
+}
+
+#view-diskusi .chat-msg.ustadz .chat-msg-top,
+#chatBox .chat-msg.ustadz .chat-msg-top {
+    border-bottom: 1px dashed rgba(146, 64, 14, 0.22) !important;
+}
+
+#view-diskusi .chat-msg.ustadz .chat-badge,
+#chatBox .chat-msg.ustadz .chat-badge {
+    background: #ffffff !important;
+    color: #92400e !important;
+    -webkit-text-fill-color: #92400e !important;
+    border: 1px solid #f59e0b !important;
+}
+
+#view-diskusi .chat-msg.ustadz::before,
+#chatBox .chat-msg.ustadz::before {
+    border-color: transparent #d97706 transparent transparent !important;
+}
+
+/* Ukuran teks tetap nyaman dibaca */
+#view-diskusi .chat-msg p,
+#chatBox .chat-msg p {
+    font-size: 16.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.55 !important;
+}
+/* === TAMPILAN DISKUSI LEBIH MENARIK & TULISAN LEBIH BESAR === */
+#view-diskusi .chat-box,
+#chatBox {
+    gap: 18px !important;
+    padding: 24px 26px !important;
+    background-color: #f4f7fb !important;
+    background-image:
+        radial-gradient(circle at 14px 14px, rgba(2, 132, 199, 0.08) 1.6px, transparent 1.6px),
+        radial-gradient(circle at 42px 42px, rgba(217, 119, 6, 0.08) 1.6px, transparent 1.6px),
+        linear-gradient(180deg, #ffffff 0%, #eef5fc 100%) !important;
+    background-size: 56px 56px, 56px 56px, 100% 100% !important;
+    border: 2px solid #bae6fd !important;
+    border-radius: 22px !important;
+    box-shadow: inset 0 2px 12px rgba(12, 74, 110, 0.06) !important;
+}
+
+#view-diskusi .chat-msg,
+#chatBox .chat-msg {
+    gap: 10px !important;
+    max-width: min(680px, 85%) !important;
+    padding: 16px 20px !important;
+    border-radius: 20px !important;
+}
+
+/* Motif sudut halus pada bubble Santri (kanan) */
+#view-diskusi .chat-msg.user,
+#chatBox .chat-msg.user {
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.65), transparent 55%),
+        linear-gradient(155deg, #e0f2fe 0%, #bae6fd 100%) !important;
+    border: 2px solid #0284c7 !important;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16) !important;
+}
+
+/* Motif sudut halus pada bubble Ustaz / Ustazah (kiri) */
+#view-diskusi .chat-msg.ustadz,
+#chatBox .chat-msg.ustadz {
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.72), transparent 55%),
+        linear-gradient(155deg, #fffbeb 0%, #fde68a 100%) !important;
+    border: 2px solid #d97706 !important;
+    box-shadow: 0 10px 24px rgba(180, 83, 9, 0.14) !important;
+}
+
+/* Header nama & badge */
+#view-diskusi .chat-msg-top,
+#chatBox .chat-msg-top {
+    gap: 10px !important;
+    padding-bottom: 8px !important;
+}
+
+#view-diskusi .chat-msg-top strong,
+#chatBox .chat-msg-top strong {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+}
+
+#view-diskusi .chat-badge,
+#chatBox .chat-badge {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    padding: 3px 12px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+}
+
+#view-diskusi .chat-msg.user .chat-badge::before,
+#chatBox .chat-msg.user .chat-badge::before {
+    content: "✦ ";
+}
+
+#view-diskusi .chat-msg.ustadz .chat-badge::before,
+#chatBox .chat-msg.ustadz .chat-badge::before {
+    content: "۞ ";
+}
+
+/* Isi pesan diperbesar agar makin nyaman dibaca */
+#view-diskusi .chat-msg p,
+#chatBox .chat-msg p {
+    font-size: 18.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0.005em !important;
+}
+
+/* Area input & tombol kirim lebih selaras */
+#view-diskusi .chat-form,
+#chatForm {
+    gap: 10px !important;
+    margin-top: 12px !important;
+}
+
+#view-diskusi .chat-form #chatInput,
+#chatInput {
+    font-size: 16px !important;
+    padding: 13px 18px !important;
+    border-radius: 14px !important;
+    border: 2px solid #7dd3fc !important;
+    background: #ffffff !important;
+}
+
+#view-diskusi .chat-form button[type="submit"],
+#chatForm button[type="submit"] {
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    padding: 13px 22px !important;
+    border-radius: 14px !important;
+}
+/* Bar aksi khas di atas kotak mesej */
+.chat-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    margin: 0 0 10px 0 !important;
+}
+
+#view-diskusi #btnClearChat,
+#btnClearChat {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 9px 16px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #c2410c !important;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%) !important;
+    color: #9a3412 !important;
+    -webkit-text-fill-color: #9a3412 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(154, 52, 18, 0.12) !important;
+    transition: transform 0.15s ease, background 0.15s ease !important;
+}
+
+#view-diskusi #btnClearChat:hover,
+#btnClearChat:hover {
+    background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%) !important;
+    transform: translateY(-1px) !important;
+}
+/* === MOTIF AREA CHAT MENIRU SIDEBAR HIJAU (CSS SAJA) === */
+#view-diskusi .chat-box,
+#chatBox {
+    background-color: #14633a !important;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0 18%, transparent 19%),
+        repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            rgba(255, 255, 255, 0.09) 0deg 45deg,
+            transparent 45deg 90deg
+        ),
+        linear-gradient(180deg, rgba(15, 92, 52, 0.92), rgba(10, 68, 38, 0.96)) !important;
+    background-size: 92px 92px, 92px 92px, 100% 100% !important;
+    border: 2px solid #2e8b57 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.22) !important;
+}
+/* === MOTIF GEOMETRIS TANPA BINTIK (CSS SAJA) === */
+#view-diskusi .chat-box,
+#chatBox {
+    background-color: #115e38 !important;
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255, 255, 255, 0.06) 25%, #115e38 25%),
+        radial-gradient(ellipse at top left, rgba(250, 204, 21, 0.14), transparent 55%) !important;
+    background-position: 28px 0, 28px 0, 0 0, 0 0, 0 0 !important;
+    background-size: 56px 56px, 56px 56px, 56px 56px, 56px 56px, 100% 100% !important;
+    background-repeat: repeat, repeat, repeat, repeat, no-repeat !important;
+    border: 2px solid #2e8b57 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.24) !important;
+}
+/* === MOTIF BINTANG & KUBAH MASJID (CSS SAJA) === */
+#view-diskusi .chat-box,
+#chatBox {
+    background-color: #0f5c34 !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpolygon points='60,12 72,38 100,38 78,56 87,84 60,68 33,84 42,56 20,38 48,38'/%3E%3Ccircle cx='60' cy='52' r='26' stroke='%23fde68a' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='90' viewBox='0 0 220 90'%3E%3Cpath fill='%23ffffff' fill-opacity='0.06' d='M0 90 V58 Q18 32 36 58 V90 Z M48 90 V48 Q78 8 108 48 V90 Z M120 90 V54 Q142 26 164 54 V90 Z M176 90 V62 Q194 40 212 62 V90 Z'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgba(22, 115, 66, 0.92) 0%, rgba(10, 68, 38, 0.98) 100%) !important;
+    background-position:
+        0 0,
+        bottom center,
+        0 0 !important;
+    background-size:
+        120px 120px,
+        220px 90px,
+        100% 100% !important;
+    background-repeat:
+        repeat,
+        repeat-x,
+        no-repeat !important;
+    border: 2px solid #2e8b57 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.24) !important;
+}
+/* === WARNA TOMBOL HAPUS SEMUA PESAN SESUAI TEMA EDUSANTRI === */
+#view-diskusi #btnClearChat,
+#btnClearChat {
+    border: 1.5px solid #2e8b57 !important;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46 !important;
+    box-shadow: 0 4px 12px rgba(6, 95, 70, 0.12) !important;
+}
+
+#view-diskusi #btnClearChat:hover,
+#btnClearChat:hover {
+    background: linear-gradient(135deg, #d1fae5 0%, #fef3c7 100%) !important;
+    border-color: #d97706 !important;
+    color: #064e3b !important;
+    -webkit-text-fill-color: #064e3b !important;
+}
+
+/* Samakan juga tombol "Hapus untuk Semua" di modal supaya tidak merah mencolok */
+.delete-choice-btn.all {
+    background: #f0fdf4 !important;
+    border: 1.5px solid #15803d !important;
+    color: #064e3b !important;
+}
+
+.delete-choice-btn.all:hover {
+    background: #fef3c7 !important;
+    border-color: #d97706 !important;
+}
+#view-diskusi #btnClearChat,
+#btnClearChat {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+}
+/* === TOMBOL KELUAR SESUAI KONSEP (TANPA MERAH) === */
+aside button[class*="logout"],
+aside a[class*="logout"],
+aside #btnLogout,
+aside .btn-logout,
+.sidebar button[class*="logout"],
+.sidebar a[class*="logout"],
+.sidebar #btnLogout,
+.sidebar .btn-logout,
+[id*="logout" i],
+[class*="logout" i] {
+    background: linear-gradient(135deg, #0b4629 0%, #145e38 100%) !important;
+    border: 1.5px solid rgba(253, 224, 71, 0.55) !important;
+    color: #fef9c3 !important;
+    -webkit-text-fill-color: #fef9c3 !important;
+    box-shadow: 0 4px 12px rgba(5, 36, 20, 0.35) !important;
+    transition: all 0.2s ease !important;
+}
+
+aside button[class*="logout"]:hover,
+aside a[class*="logout"]:hover,
+aside #btnLogout:hover,
+aside .btn-logout:hover,
+.sidebar button[class*="logout"]:hover,
+.sidebar a[class*="logout"]:hover,
+.sidebar #btnLogout:hover,
+.sidebar .btn-logout:hover,
+[id*="logout" i]:hover,
+[class*="logout" i]:hover {
+    background: linear-gradient(135deg, #fef08a 0%, #eab308 100%) !important;
+    border-color: #fef08a !important;
+    color: #064e3b !important;
+    -webkit-text-fill-color: #064e3b !important;
+    box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.35), 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+}
