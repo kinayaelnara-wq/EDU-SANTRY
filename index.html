@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#edf5e9">
+    <title>EduSantri - Portal Pembelajaran</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .chat-msg {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: min(560px, 85%);
+            width: fit-content;
+            padding: 12px 14px;
+            border-radius: 14px;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: #eef7eb;
+            border: 1px solid #c5e1c0;
+        }
+        .chat-msg.ustadz {
+            align-self: flex-start;
+            background: #fffdf7;
+            border: 1px solid #f0d79c;
+        }
+        .chat-msg-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+            width: 100%;
+            min-width: 0;
+        }
+        .chat-msg-top strong {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .chat-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            white-space: nowrap;
+        }
+        .chat-msg p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .chat-msg .btn-reply-msg,
+        .chat-msg .btn-delete-msg,
+        .chat-msg .edusantri-del-btn,
+        .chat-msg-actions {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HALAMAN LOGIN -->
+<section id="authScreen" class="auth-screen">
+    <div class="auth-decoration decoration-one"></div>
+    <div class="auth-decoration decoration-two"></div>
+
+    <header class="auth-brand">
+        <span class="brand-mark">۞</span>
+        <span>EduSantri</span>
+    </header>
+
+    <main class="auth-layout">
+        <div class="auth-introduction">
+            <span class="eyebrow">PORTAL PEMBELAJARAN ISLAMI</span>
+            <h1>Belajar dengan Semangat,<br>
+                Raih Masa Depan Gemilang.</h1>
+            <p>
+                Tempat belajar, memahami ilmu agama, dan mengembangkan
+                kemampuan bersama EduSantri.
+            </p>
+            <div class="hero-image">
+                <img
+                    src="assets/EduSantri_ Belajar Bersama Islami.png"
+                    alt="Tiga santriwati sedang belajar bersama"
+                >
+            </div>
+
+            <div class="hero-caption">
+                <span>✦</span>
+                Belajar bersama, tumbuh bersama.
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-emblem">۞</div>
+            <span class="auth-card-brand">EDUSANTRI · PORTAL PEMBELAJARAN</span>
+
+            <div id="roleSelection">
+                <h2>Selamat Datang!</h2>
+                <p class="muted">Silakan pilih akun untuk melanjutkan.</p>
+
+                <div class="role-selection">
+                    <button type="button" class="role-option"
+                            data-role="santri">
+                        <span class="role-icon">📚</span>
+                        <strong>Santri</strong>
+                        <small>Belajar materi dan mengerjakan kuis.</small>
+                    </button>
+
+                    <button type="button" class="role-option"
+                            data-role="pengajar">
+                        <span class="role-icon">👩‍🏫</span>
+                        <strong>Ustaz / Ustazah</strong>
+                        <small>Mengelola materi dan memantau santri.</small>
+                    </button>
+                </div>
+            </div>
+
+            <form id="loginForm" class="hidden">
+                <h2 id="loginHeading">Masuk Portal</h2>
+                <p id="loginDescription" class="muted">
+                    Masukkan identitas untuk masuk.
+                </p>
+
+                <label for="loginName">Nama Lengkap</label>
+                <input type="text" id="loginName"
+                       placeholder="Masukkan nama lengkap" required>
+
+                <label for="loginId" id="loginIdLabel">NIS / ID Pengajar</label>
+                <input type="text" id="loginId"
+                       placeholder="Masukkan nomor identitas" required>
+
+                <div id="studentFields" class="hidden">
+                    <label for="loginClass">Kelas / Jenjang</label>
+                    <select id="loginClass">
+                        <option>Kelas 1 Wustha</option>
+                        <option>Kelas 2 Wustha</option>
+                        <option>Kelas 3 Wustha</option>
+                        <option>Kelas 1 Ulya</option>
+                        <option>Kelas 2 Ulya</option>
+                        <option>Kelas 3 Ulya</option>
+                    </select>
+                </div>
+
+                <div id="teacherFields" class="hidden">
+                    <label for="teacherType">Jenis Pengajar</label>
+                    <select id="teacherType">
+                        <option>Ustaz</option>
+                        <option>Ustazah</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-button full-button">
+                    Masuk Dashboard →
+                </button>
+
+                <button type="button" id="btnBackRole"
+                        class="secondary-button full-button">
+                    ← Kembali Pilih Akun
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <span></span> ✿ <span></span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="auth-bottom">
+        © 2026 EduSantri · Belajar dan Murojaah
+    </footer>
+</section>
+
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard hidden">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>۞</span>
+            <h2>EduSantri</h2>
+        </div>
+
+        <div class="profile-box">
+            <div class="avatar" id="profileAvatar">S</div>
+            <div class="profile-details">
+                <strong id="sidebarName">Nama Pengguna</strong>
+                <small id="profileClass">Kelas</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav id="studentNavigation">
+            <button type="button" class="nav-item active" data-view="beranda">⌂ Beranda</button>
+            <button type="button" class="nav-item" data-view="materi">▤ Materi Pembelajaran</button>
+            <button type="button" class="nav-item" data-view="kuis">✎ Kuis</button>
+            <button type="button" class="nav-item" data-view="progres">▥ Progres Belajar</button>
+            <button type="button" class="nav-item" data-view="diskusi">☏ Diskusi</button>
+        </nav>
+
+        <nav id="teacherNavigation" class="hidden">
+            <button type="button" class="nav-item active" data-view="teacher-home">⌂ Beranda Pengajar</button>
+            <button type="button" class="nav-item" data-view="manage-material">▤ Kelola Materi</button>
+            <button type="button" class="nav-item" data-view="manage-quiz">✎ Kelola Kuis</button>
+            <button type="button" class="nav-item" data-view="student-progress">▥ Progres Santri</button>
+            <button type="button" class="nav-item" data-view="diskusi">☏ Diskusi</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>🌱</span>
+                <p>Terus belajar dan jangan menyerah!</p>
+            </div>
+            <button type="button" id="btnLogout" class="logout-button">↪ Keluar</button>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2 id="dashboardHeading">Portal Pembelajaran Santri</h2>
+                <p>EduSantri · Belajar dan Murojaah</p>
+            </div>
+            <div class="topbar-icon">۞</div>
+        </header>
+
+        <!-- BERANDA SANTRI -->
+        <section id="view-beranda" class="view active">
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-label">ASSALAMU'ALAIKUM</span>
+                    <h1 id="greetingTitle">Selamat Datang, Santri!</h1>
+                    <p>Mari tingkatkan ilmu dan semangat belajar hari ini.</p>
+                </div>
+                <div class="welcome-symbol">✦</div>
+            </div>
+
+            <h2 class="section-title">Ringkasan Pembelajaran</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green">📚</div>
+                    <p>Total Materi</p>
+                    <h2 id="statMateri">0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">✎</div>
+                    <p>Nilai Rata-rata</p>
+                    <h2 id="statNilai">0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">✦</div>
+                    <p>Materi Selesai</p>
+                    <h2 id="statSelesai">0</h2>
+                </div>
+            </div>
+
+            <h2 class="section-title">Materi Pembelajaran</h2>
+            <div class="module-grid">
+                <article class="module-card">
+                    <div class="module-icon">📖</div>
+                    <h3>Fiqih</h3>
+                    <p>Belajar Thaharah dan Shalat.</p>
+                    <button type="button" data-module="thaharah">Pelajari Materi →</button>
+                </article>
+                <article class="module-card">
+                    <div class="module-icon">🕌</div>
+                    <h3>Nahwu</h3>
+                    <p>Belajar dasar ilmu Nahwu.</p>
+                    <button type="button" data-module="nahwu">Pelajari Materi →</button>
+                </article>
+                <article class="module-card">
+                    <div class="module-icon">🤝</div>
+                    <h3>Bahasa Arab</h3>
+                    <p>Belajar kosakata dan percakapan.</p>
+                    <button type="button" data-module="arab">Pelajari Materi →</button>
+                </article>
+            </div>
+
+            <h2 class="section-title">Progres Belajar</h2>
+            <div id="berandaProgress" class="progress-container"></div>
+        </section>
+
+
+        <!-- MATERI -->
+        <section id="view-materi" class="view">
+            <h1 class="page-title">Materi Pembelajaran</h1>
+            <p class="page-description">Pilih materi untuk mulai belajar.</p>
+
+            <div class="module-grid">
+                <article class="module-card">
+                    <div class="module-icon">📖</div>
+                    <h3>Fiqih</h3>
+                    <p>Thaharah, Wudhu, Najis dan Shalat.</p>
+                    <button type="button" data-module="thaharah">Buka Materi →</button>
+                </article>
+                <article class="module-card">
+                    <div class="module-icon">🕌</div>
+                    <h3>Nahwu</h3>
+                    <p>I'rab, Rafa', Nashab, dan Khafadh.</p>
+                    <button type="button" data-module="nahwu">Buka Materi →</button>
+                </article>
+                <article class="module-card">
+                    <div class="module-icon">🤝</div>
+                    <h3>Bahasa Arab</h3>
+                    <p>Kosakata dan percakapan harian.</p>
+                    <button type="button" data-module="arab">Buka Materi →</button>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- KUIS -->
+        <section id="view-kuis" class="view">
+            <h1 class="page-title">Kuis Pembelajaran</h1>
+            <p class="page-description">Uji pemahaman materi yang telah dipelajari.</p>
+
+            <div class="module-grid">
+                <article class="module-card">
+                    <div class="module-icon">📖</div>
+                    <h3>Kuis Fiqih</h3>
+                    <p>10 pertanyaan tentang Thaharah.</p>
+                    <button type="button" data-quiz="thaharah">Mulai Kuis</button>
+                    <small id="statusKuisThaharah"></small>
+                </article>
+                <article class="module-card">
+                    <div class="module-icon">🕌</div>
+                    <h3>Kuis Nahwu</h3>
+                    <p>10 pertanyaan tentang Nahwu.</p>
+                    <button type="button" data-quiz="nahwu">Mulai Kuis</button>
+                    <small id="statusKuisNahwu"></small>
+                </article>
+                <article class="module-card">
+                    <div class="module-icon">🤝</div>
+                    <h3>Kuis Bahasa Arab</h3>
+                    <p>10 pertanyaan kosakata Arab.</p>
+                    <button type="button" data-quiz="arab">Mulai Kuis</button>
+                    <small id="statusKuisArab"></small>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- PROGRES SANTRI -->
+        <section id="view-progres" class="view">
+            <h1 class="page-title">Progres Belajar</h1>
+            <p class="page-description">Pantau perkembangan pembelajaranmu.</p>
+            <div id="detailProgress" class="progress-container"></div>
+            <div class="stat-card score-panel">
+                <h3>Nilai Rata-rata Kuis</h3>
+                <h1 id="detailNilai">0</h1>
+                <p>Nilai berdasarkan hasil kuis yang telah dikerjakan.</p>
+            </div>
+        </section>
+
+
+        <!-- DISKUSI -->
+        <section id="view-diskusi" class="view">
+            <div class="chat-header-row">
+                <div>
+                    <h1 class="page-title">Diskusi Pembelajaran</h1>
+                    <p class="page-description">Tuliskan pertanyaan atau hal yang ingin didiskusikan.</p>
+                </div>
+                <div class="chat-actions">
+                    <button type="button" id="btnClearChat" class="secondary-button">
+                        🗑 Hapus Semua Pesan
+                    </button>
+                </div>
+            </div>
+            <div class="chat-panel">
+                <div id="chatBox" class="chat-box" aria-live="polite">
+                    <div class="chat-msg ustadz" data-msg-id="welcome">
+                        <div class="chat-msg-top">
+                            <strong>EduSantri</strong>
+                            <span class="chat-badge">Ruang Bersama</span>
+                        </div>
+                        <p>Assalamu'alaikum! Silakan tuliskan pertanyaanmu.</p>
+                    </div>
+                </div>
+                <form id="chatForm" class="chat-form">
+                    <input type="text" id="chatInput"
+                           placeholder="Tulis pesan..." required>
+                    <button type="submit">Kirim →</button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- BERANDA PENGAJAR -->
+        <section id="view-teacher-home" class="view">
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-label">HALO, PENGAJAR</span>
+                    <h1 id="teacherGreeting">Selamat Datang!</h1>
+                    <p>Kelola pembelajaran dan pantau perkembangan santri.</p>
+                </div>
+                <div class="welcome-symbol">✦</div>
+            </div>
+
+            <h2 class="section-title">Ringkasan Pengajar</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green">📚</div>
+                    <p>Total Materi</p>
+                    <h2 id="teacherStatMateri">0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">✎</div>
+                    <p>Total Kuis</p>
+                    <h2 id="teacherStatKuis">0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">👨‍🎓</div>
+                    <p>Hasil Kuis Santri</p>
+                    <h2 id="teacherStatHasil">0</h2>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>Informasi Pengajar</h2>
+                <p id="teacherProfileInfo"></p>
+            </div>
+        </section>
+
+
+        <!-- KELOLA MATERI -->
+        <section id="view-manage-material" class="view">
+            <h1 class="page-title">Kelola Materi Pembelajaran</h1>
+            <p class="page-description">Tambahkan dan kelola materi untuk santri.</p>
+
+            <div class="panel">
+                <h2>Tambah Materi</h2>
+                <form id="teacherMaterialForm">
+                    <label for="teacherMaterialTitle">Judul Materi</label>
+                    <input id="teacherMaterialTitle" required>
+
+                    <label for="teacherMaterialCategory">Kategori Materi</label>
+                    <select id="teacherMaterialCategory">
+                        <option value="Fiqih">Fiqih</option>
+                        <option value="Nahwu">Nahwu</option>
+                        <option value="Bahasa Arab">Bahasa Arab</option>
+                    </select>
+
+                    <label for="teacherMaterialContent">Isi Materi</label>
+                    <textarea id="teacherMaterialContent" rows="5" required></textarea>
+                    <button type="submit" class="primary-button">+ Simpan Materi</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Daftar Materi</h2>
+                <div id="teacherMaterialList"></div>
+            </div>
+        </section>
+
+
+        <!-- KELOLA KUIS -->
+        <section id="view-manage-quiz" class="view">
+            <h1 class="page-title">Kelola Kuis</h1>
+            <p class="page-description">Tambahkan pertanyaan dan jawaban untuk santri.</p>
+
+            <div class="panel">
+                <h2>Tambah Soal Kuis</h2>
+                <form id="teacherQuizForm">
+                    <label for="teacherQuizCategory">Kategori Kuis</label>
+                    <select id="teacherQuizCategory">
+                        <option value="thaharah">Fiqih</option>
+                        <option value="nahwu">Nahwu</option>
+                        <option value="arab">Bahasa Arab</option>
+                    </select>
+
+                    <label for="teacherQuizQuestion">Pertanyaan</label>
+                    <textarea id="teacherQuizQuestion" rows="3" required></textarea>
+
+                    <label for="teacherOptionA">Pilihan A</label>
+                    <input id="teacherOptionA" required>
+                    <label for="teacherOptionB">Pilihan B</label>
+                    <input id="teacherOptionB" required>
+                    <label for="teacherOptionC">Pilihan C</label>
+                    <input id="teacherOptionC" required>
+                    <label for="teacherOptionD">Pilihan D</label>
+                    <input id="teacherOptionD" required>
+
+                    <label for="teacherCorrectAnswer">Jawaban Benar</label>
+                    <select id="teacherCorrectAnswer">
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                    <button type="submit" class="primary-button">+ Simpan Soal</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Daftar Soal Kuis</h2>
+                <div id="teacherQuizList"></div>
+            </div>
+        </section>
+
+
+        <!-- PROGRES SELURUH SANTRI -->
+        <section id="view-student-progress" class="view">
+            <h1 class="page-title">Progres Belajar Santri</h1>
+            <p class="page-description">Lihat hasil kuis dan perkembangan santri.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green">👨‍🎓</div>
+                    <p>Santri Terdata</p>
+                    <h2 id="progressTotalSantri">0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">✎</div>
+                    <p>Kuis Dikerjakan</p>
+                    <h2 id="progressTotalKuis">0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">▥</div>
+                    <p>Rata-rata Nilai</p>
+                    <h2 id="progressRataNilai">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Riwayat Hasil Kuis Santri</h2>
+                <div id="teacherStudentProgress"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+
+<!-- MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="modalTitle">Materi</h2>
+            <button type="button" id="btnCloseModal" aria-label="Tutup">✕</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+(() => {
+    const STORAGE_KEY = "edusantri_data_v2";
+    const RESET_FLAG = "edusantri_chat_reset_v1";
+
+    const getBox = () =>
+        document.querySelector("#chatBox") ||
+        document.querySelector("#view-diskusi .chat-box");
+
+    const readStore = () => {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch {
+            return {};
+        }
+    };
+
+    const getMessages = () => {
+        const store = readStore();
+        return Array.isArray(store.messages) ? store.messages : [];
+    };
+
+    const saveMessages = (messages) => {
+        const store = readStore();
+        store.messages = Array.isArray(messages) ? messages : [];
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch {}
+        if (Array.isArray(window.chatMessages)) {
+            window.chatMessages.length = 0;
+            window.chatMessages.push(...store.messages);
+        }
+    };
+
+    const getActorInfo = () => {
+        const nameInput = document.querySelector("#loginName");
+        const sidebarName = document.querySelector("#sidebarName");
+        const teacherType = document.querySelector("#teacherType");
+        const teacherNav = document.querySelector("#teacherNavigation");
+
+        const isTeacher = teacherNav && !teacherNav.classList.contains("hidden");
+        const rawName = (sidebarName?.textContent || nameInput?.value || "").trim();
+        const roleLabel = isTeacher
+            ? (teacherType?.value || "Ustaz / Ustazah")
+            : "Santri";
+
+        return {
+            isTeacher,
+            roleLabel,
+            sender: rawName ? `${rawName} (${roleLabel})` : roleLabel
+        };
+    };
+
+    const renderSharedChat = () => {
+        const box = getBox();
+        if (!box) return;
+
+        if (sessionStorage.getItem(RESET_FLAG) === "1") {
+            box.innerHTML = "";
+            return;
+        }
+
+        const messages = getMessages();
+        box.innerHTML = "";
+
+        if (!messages.length) {
+            const empty = document.createElement("div");
+            empty.className = "chat-msg ustadz";
+            empty.dataset.msgId = "welcome";
+            empty.innerHTML = `
+                <div class="chat-msg-top">
+                    <strong>EduSantri</strong>
+                    <span class="chat-badge">Ruang Bersama</span>
+                </div>
+                <p>Assalamu'alaikum. Pesan santri akan masuk ke Ustaz/Ustazah dan dapat dibalas di sini.</p>
+            `;
+            box.appendChild(empty);
+            return;
+        }
+
+        messages.forEach((msg) => {
+            const isTeacherMsg = msg.senderRole === "pengajar";
+            const wrap = document.createElement("div");
+            wrap.className = `chat-msg ${isTeacherMsg ? "ustadz" : "user"}`;
+            wrap.dataset.msgId = msg.id;
+
+            const top = document.createElement("div");
+            top.className = "chat-msg-top";
+
+            const strong = document.createElement("strong");
+            strong.textContent = msg.sender || (isTeacherMsg ? "Ustaz / Ustazah" : "Santri");
+
+            const badge = document.createElement("span");
+            badge.className = "chat-badge";
+            badge.textContent = isTeacherMsg ? "Pengajar" : "Ke Ustaz/Ustazah";
+
+            top.append(strong, badge);
+            wrap.appendChild(top);
+
+            const p = document.createElement("p");
+            p.textContent = msg.text;
+            wrap.appendChild(p);
+
+            box.appendChild(wrap);
+        });
+
+        box.scrollTop = box.scrollHeight;
+    };
+
+    // Hapus semua pesan -> kosongkan tampilan & storage, mulai dari awal saat chat lagi
+    document.addEventListener("click", (e) => {
+        const clearBtn = e.target.closest("#btnClearChat");
+        if (!clearBtn) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        sessionStorage.setItem(RESET_FLAG, "1");
+        saveMessages([]);
+        renderSharedChat();
+    }, true);
+
+    // Kirim pesan (masuk ke ruang bersama Santri & Ustaz/Ustazah)
+    document.addEventListener("submit", (e) => {
+        const form = e.target.closest("#chatForm");
+        if (!form) return;
+
+        const input = form.querySelector("#chatInput");
+        const text = (input?.value || "").trim();
+        if (!text) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const wasReset = sessionStorage.getItem(RESET_FLAG) === "1";
+        sessionStorage.removeItem(RESET_FLAG);
+
+        const actor = getActorInfo();
+        const baseList = wasReset ? [] : getMessages();
+        baseList.push({
+            id: "msg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            sender: actor.sender,
+            senderRole: actor.isTeacher ? "pengajar" : "santri",
+            target: actor.isTeacher ? "diskusi-bersama" : "ustaz-ustazah",
+            text,
+            time: new Date().toISOString()
+        });
+
+        saveMessages(baseList);
+        if (input) input.value = "";
+        renderSharedChat();
+    }, true);
+
+    document.addEventListener("click", (e) => {
+        if (e.target.closest('[data-view="diskusi"], #loginForm button[type="submit"]')) {
+            setTimeout(renderSharedChat, 80);
+        }
+    });
+
+    window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY) renderSharedChat();
+    });
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderSharedChat);
+    } else {
+        renderSharedChat();
+    }
+})();
+</script>
+</body>
+</html>
